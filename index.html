@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bahia Smile Dr. ADDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Bahia Smile — Clinique dentaire du Dr. ADDA, Rond-Point El Bahia, Oran. Urgences dentaires H24, implantologie, orthodontie, esthétique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one shell, six hash-routed pages; a cinematic video opener, then quiet navy bands with gold used only for the single primary action per view. */
+:root{
+  --navy-950:#050d1f; --navy-900:#081631; --navy-800:#0d2148; --navy-700:#16305f;
+  --line:rgba(173,196,235,.14); --line-strong:rgba(173,196,235,.28);
+  --white:#f5f8fd; --mist:#a9b8d3; --mist-2:#7d8fb0;
+  --gold:#d8b46a; --gold-ink:#1a1305; --cyan:#62d6e8; --wa:#25d366;
+  --f-display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --radius:14px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--navy-950);color:var(--white);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.lede{color:var(--mist);font-size:1.08rem;max-width:62ch}
+.muted{color:var(--mist)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy-950)}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(5,13,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-name{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.1}
+.brand-name small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.64rem;letter-spacing:.14em;color:var(--mist);text-transform:uppercase}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--mist);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--white)}
+.nav a[aria-current="page"]{color:var(--white);background:rgba(255,255,255,.07)}
+.nav a.nav-urg{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);color:var(--white);border-radius:10px;width:44px;height:44px;cursor:pointer}
+@media (max-width:960px){
+  .menu-btn{display:grid;place-items:center}
+  .nav{position:fixed;inset:calc(68px + env(safe-area-inset-top,0px)) 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;background:var(--navy-900);border-bottom:1px solid var(--line);padding:12px var(--gutter-r) 20px var(--gutter-l);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.22s}
+  .nav.open{transform:none;opacity:1;pointer-events:auto}
+  .nav a{padding:14px 12px;font-size:1rem;border-radius:10px}
+  .site-header .header-cta{display:none}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .2s,border-color .2s,box-shadow .2s;font-family:var(--f-body);white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--gold-ink);box-shadow:0 10px 30px -10px rgba(216,180,106,.6)}
+.btn-wa{background:var(--wa);color:#04210f}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--white);border-color:var(--line-strong)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-sm{min-height:42px;padding:0 16px;font-size:.88rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Hero */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;margin-top:-68px}
+.hero video,.hero .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(5,13,31,.55) 0%,rgba(5,13,31,.2) 35%,rgba(5,13,31,.75) 72%,var(--navy-950) 100%),
+  linear-gradient(90deg,rgba(5,13,31,.85) 0%,rgba(5,13,31,.25) 65%)}
+.hero-inner{padding-block:140px 72px;width:100%}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4.4rem);max-width:15ch;font-weight:600}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lede{color:#d3dcee;margin-top:18px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(5,13,31,.6);border:1px solid var(--line-strong);font-size:.85rem;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(98,214,232,.7);animation:pulse 2s infinite}
+.dot.closed{background:var(--gold);box-shadow:none;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(98,214,232,0)}100%{box-shadow:0 0 0 0 rgba(98,214,232,0)}}
+.hero .btn-row{margin-top:30px}
+
+/* Trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{padding:26px 20px;border-left:1px solid var(--line);min-width:0}
+.trust div:first-child{border-left:0}
+.trust b{display:block;font-family:var(--f-display);font-size:1.6rem;font-weight:600;color:var(--white)}
+.trust span{color:var(--mist);font-size:.88rem}
+@media (max-width:760px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(3){border-left:0}.trust div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* Sections */
+.section{padding-block:clamp(64px,9vw,112px)}
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px}
+.section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:10px;max-width:22ch}
+.page-hero{padding-block:clamp(56px,8vw,96px) 40px;border-bottom:1px solid var(--line);background:radial-gradient(1000px 400px at 85% -10%,rgba(98,214,232,.10),transparent 60%),radial-gradient(800px 380px at 0% 0%,rgba(216,180,106,.07),transparent 60%)}
+.page-hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);margin-block:12px 16px;max-width:20ch}
+
+/* Service cards */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:960px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.svc-grid{grid-template-columns:1fr}}
+.svc{position:relative;padding:28px 26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(22,48,95,.35),rgba(13,33,72,.12));transition:border-color .25s,transform .25s;min-width:0;display:flex;flex-direction:column;gap:12px}
+.svc:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.svc .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(98,214,232,.1);color:var(--cyan)}
+.svc .ico svg{width:24px;height:24px}
+.svc h3{font-size:1.15rem}
+.svc p{color:var(--mist);font-size:.95rem}
+.svc.urgent{border-color:rgba(98,214,232,.45);background:linear-gradient(180deg,rgba(98,214,232,.12),rgba(13,33,72,.15))}
+.svc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.svc li{display:flex;gap:10px;font-size:.92rem;color:#cfd8ea}
+.svc li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:.6em}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;text-decoration:none;font-size:.95rem}
+.link-arrow:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Split blocks */
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.photo figcaption{position:absolute;left:12px;bottom:12px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;background:rgba(5,13,31,.75);padding:6px 10px;border-radius:8px;color:#d6dff0}
+.stack{display:grid;gap:18px}
+.stack h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line);margin-top:8px}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts dt{color:var(--mist-2);font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.facts dd{margin:0}
+@media (max-width:480px){.facts div{grid-template-columns:1fr;gap:4px}}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.pillars > div{background:var(--navy-950);padding:28px 24px;display:grid;gap:10px;align-content:start;min-width:0}
+.pillars h3{font-size:1.08rem}
+.pillars p{color:var(--mist);font-size:.94rem}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+
+/* Emergency */
+.urg-band{background:linear-gradient(120deg,rgba(98,214,232,.14),rgba(13,33,72,.3));border:1px solid rgba(98,214,232,.35);border-radius:calc(var(--radius) + 4px);padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+@media (max-width:820px){.urg-band{grid-template-columns:1fr}}
+.urg-band h2{font-size:clamp(1.5rem,2.8vw,2.1rem)}
+.phone-big{font-family:var(--f-mono);font-size:clamp(1.5rem,4.5vw,2.4rem);letter-spacing:.02em;font-weight:500;user-select:all}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.steps li{list-style:none;padding:24px;border:1px solid var(--line);border-radius:var(--radius);display:grid;gap:8px;align-content:start;counter-increment:s;min-width:0}
+.steps li::before{content:"Étape " counter(s);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.steps h3{font-size:1.08rem}
+.steps p{color:var(--mist);font-size:.94rem}
+.aid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.aid{grid-template-columns:1fr}}
+.aid article{padding:24px;border-radius:var(--radius);background:rgba(22,48,95,.28);border:1px solid var(--line);display:grid;gap:10px;min-width:0}
+.aid h3{font-size:1.05rem;display:flex;gap:10px;align-items:center}
+.aid h3 span{font-family:var(--f-mono);font-size:.7rem;color:var(--gold);border:1px solid rgba(216,180,106,.4);border-radius:6px;padding:2px 7px;letter-spacing:.08em}
+.aid ul{margin:0;padding-left:18px;color:#cfd8ea;font-size:.94rem;display:grid;gap:6px}
+.note{font-size:.85rem;color:var(--mist-2);border-left:2px solid var(--gold);padding-left:12px;max-width:70ch}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.gallery button{all:unset;cursor:zoom-in;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-width:0}
+.gallery button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery button:hover img{transform:scale(1.04)}
+.gallery span{position:absolute;left:12px;bottom:12px;font-family:var(--f-mono);font-size:.72rem;background:rgba(5,13,31,.78);padding:6px 10px;border-radius:8px}
+.gallery .g-a{grid-column:span 7;aspect-ratio:16/11}.gallery .g-b{grid-column:span 5;aspect-ratio:auto}
+.gallery .g-c{grid-column:span 4;aspect-ratio:1/1}.gallery .g-d{grid-column:span 4;aspect-ratio:1/1}.gallery .g-e{grid-column:span 4;aspect-ratio:1/1}
+.gallery .g-f{grid-column:span 6;aspect-ratio:16/10}.gallery .g-g{grid-column:span 6;aspect-ratio:16/10}
+@media (max-width:760px){.gallery button{grid-column:span 12 !important;aspect-ratio:4/3 !important}}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(3,8,20,.92);display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) var(--gutter-r) calc(24px + env(safe-area-inset-bottom,0px)) var(--gutter-l)}
+.lightbox figure{margin:0;max-width:1100px;width:100%;display:grid;gap:12px}
+.lightbox img{width:100%;max-height:78vh;object-fit:contain;border-radius:12px}
+.lightbox figcaption{color:var(--mist);font-size:.9rem;text-align:center}
+.lb-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.06);color:var(--white);font-size:1.4rem;cursor:pointer}
+
+/* Contact cards */
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.channels{grid-template-columns:1fr}}
+.channel{display:grid;gap:14px;padding:28px;border-radius:calc(var(--radius) + 4px);border:1px solid var(--line);text-decoration:none;background:rgba(22,48,95,.25);transition:transform .25s,border-color .25s;min-width:0;align-content:start}
+.channel:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.channel .ch-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.channel .ch-ico svg{width:28px;height:28px}
+.channel h3{font-size:1.25rem}
+.channel p{color:var(--mist);font-size:.94rem}
+.channel .handle{font-family:var(--f-mono);font-size:.95rem;color:var(--white);word-break:break-all}
+.channel .go{margin-top:6px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.ch-wa .ch-ico{background:rgba(37,211,102,.14);color:var(--wa)} .ch-wa .go{color:var(--wa)} .ch-wa:hover{border-color:rgba(37,211,102,.5)}
+.ch-ig .ch-ico{background:linear-gradient(135deg,rgba(254,218,117,.18),rgba(214,41,118,.2),rgba(79,91,213,.2));color:#f3a6c8} .ch-ig .go{color:#f3a6c8} .ch-ig:hover{border-color:rgba(214,41,118,.5)}
+.ch-tel .ch-ico{background:rgba(98,214,232,.12);color:var(--cyan)} .ch-tel .go{color:var(--cyan)}
+.copy{all:unset;cursor:pointer;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);border:1px solid var(--line-strong);padding:6px 10px;border-radius:8px;justify-self:start}
+.copy:hover{color:var(--white)}
+.hours{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--gold)}
+.map-card{border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;display:grid}
+.map-card .map-visual{position:relative;aspect-ratio:16/10;background:
+  radial-gradient(circle at 50% 50%,rgba(216,180,106,.25) 0 6px,transparent 7px),
+  radial-gradient(circle at 50% 50%,transparent 0 60px,rgba(173,196,235,.12) 61px 62px,transparent 63px),
+  radial-gradient(circle at 50% 50%,transparent 0 120px,rgba(173,196,235,.08) 121px 122px,transparent 123px),
+  repeating-linear-gradient(0deg,transparent 0 38px,rgba(173,196,235,.06) 38px 39px),
+  repeating-linear-gradient(90deg,transparent 0 38px,rgba(173,196,235,.06) 38px 39px),var(--navy-900)}
+.map-card .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);color:var(--gold)}
+.map-card .pin svg{width:40px;height:40px}
+.map-card .map-label{position:absolute;left:50%;top:calc(50% + 14px);transform:translateX(-50%);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;background:rgba(5,13,31,.8);padding:6px 10px;border-radius:8px}
+.map-card .map-body{padding:22px;display:grid;gap:12px}
+
+/* Results (before / after) */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.cases{grid-template-columns:1fr}}
+.cases:has(> :only-child){grid-template-columns:1fr;max-width:900px}
+.case{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(22,48,95,.22);min-width:0}
+.case .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.case figure{margin:0;position:relative;aspect-ratio:4/3;background:var(--navy-900)}
+.case figure img{width:100%;height:100%;object-fit:cover}
+.case figure span{position:absolute;top:10px;left:10px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:7px;background:rgba(5,13,31,.8)}
+.case figure.after span{background:var(--gold);color:var(--gold-ink)}
+.case .meta{padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.case .meta b{font-family:var(--f-display);font-weight:600}
+.case .meta small{color:var(--mist);font-size:.88rem}
+.case .num{font-family:var(--f-mono);color:var(--mist-2);font-size:.75rem}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.creds > div{background:var(--navy-950);padding:20px 22px;display:grid;gap:6px;align-content:start;min-width:0}
+.creds .yr{font-family:var(--f-mono);font-size:.75rem;color:var(--gold);letter-spacing:.08em}
+.creds .kind{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist-2)}
+.creds b{font-weight:600;font-size:.98rem}
+@media (max-width:860px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.creds{grid-template-columns:1fr}}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));color:var(--mist);font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+@media (max-width:860px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h4{font-family:var(--f-mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin:0 0 12px}
+.foot-grid a{display:block;text-decoration:none;padding:3px 0}
+.foot-grid a:hover{color:var(--white)}
+.foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--mist-2)}
+
+/* Floating WhatsApp */
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#04210f;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:30px;height:30px}
+
+/* Page transitions */
+.page{animation:pageIn .45s ease both}
+@keyframes pageIn{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Hero only: Stark's-style full-screen centered opener */
+.hero{min-height:100svh;align-items:center;justify-content:center;text-align:center}
+.hero::after{background:linear-gradient(180deg,rgba(5,13,31,.55) 0%,rgba(5,13,31,.4) 50%,rgba(5,13,31,.85) 88%,var(--navy-950) 100%)}
+.hero-inner{padding-block:130px 120px;display:flex;flex-direction:column;align-items:center}
+.hero-loc{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:#d3dcee;margin-bottom:18px}
+.hero h1{font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(4rem,15vw,11rem);line-height:.9;max-width:none}
+.hero h1 em{display:block;font-family:var(--f-display);font-weight:600;text-transform:none;font-style:italic;letter-spacing:-.01em;font-size:clamp(1.6rem,4.6vw,3.4rem);line-height:1.1;margin-top:14px;color:var(--gold)}
+.hero .lede{margin:22px auto 0;max-width:52ch}
+.hero .btn-row{justify-content:center}
+.hero .status{margin:30px 0 0}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:#fff;background:none;border:0;cursor:pointer;font:500 .72rem var(--f-mono);letter-spacing:.22em;text-transform:uppercase}
+.scroll-cue i{width:1px;height:44px;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:600px){.scroll-cue{display:none}}
+
+/* One continuous scroll: all pages stacked, nav = scroll-to + scroll-spy */
+.page{animation:none;scroll-margin-top:68px}
+.page+.page{border-top:1px solid var(--line)}
+
+/* Hero v4: full-screen video stays visible, text overlaid on the left side with a light edge gradient */
+.hero{display:flex;align-items:center;justify-content:flex-start;text-align:left;margin-top:-68px;min-height:min(100svh,900px)}
+.hero video,.hero .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;z-index:-2}
+.hero::after{display:block;content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,13,31,.82) 0%,rgba(5,13,31,.5) 30%,rgba(5,13,31,.08) 58%,rgba(5,13,31,0) 100%),linear-gradient(180deg,rgba(5,13,31,.35) 0%,rgba(5,13,31,0) 22%,rgba(5,13,31,0) 80%,rgba(5,13,31,.55) 100%)}
+.hero .hero-inner{max-width:1180px;margin:0 auto;padding:130px var(--gutter-r) 110px var(--gutter-l);align-items:flex-start;justify-content:center;background:none;border:0}
+.hero .hero-inner>*{max-width:600px}
+.hero h1{font-size:clamp(3.4rem,8vw,7.4rem);line-height:.9;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero h1 em{font-size:clamp(1.5rem,3.2vw,2.6rem)}
+.hero .lede{margin:20px 0 0;max-width:44ch}
+.hero .btn-row{justify-content:flex-start;margin-top:26px}
+.hero .scroll-cue{display:grid}
+@media(max-width:860px){
+  .hero{align-items:flex-end;min-height:92svh}
+  .hero::after{background:linear-gradient(180deg,rgba(5,13,31,.3) 0%,rgba(5,13,31,0) 25%,rgba(5,13,31,.55) 60%,rgba(5,13,31,.92) 100%)}
+  .hero .hero-inner{padding-block:120px 56px}
+  .hero h1{font-size:clamp(3.2rem,16vw,5.4rem)}
+}
+@media(max-width:600px){.hero .scroll-cue{display:none}}
+
+/* Explorateur 3D */
+#explorer3d{scroll-margin-top:84px}
+.demo3d{border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);overflow:hidden;background:linear-gradient(180deg,rgba(22,48,95,.28),rgba(13,33,72,.12))}
+.demo3d-fallback{padding:56px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+.demo3d iframe{display:block;width:100%;height:820px;border:0;color-scheme:dark;background:transparent}
+
+/* ===== Cas cliniques : accordéon avant / après ===== */
+.cases{display:grid;grid-template-columns:1fr;gap:12px;max-width:none}
+.case-item{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(13,33,72,.04)}
+.case-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:18px 22px}
+.case-item summary::-webkit-details-marker{display:none}
+.case-item .num{font-family:var(--f-mono);font-size:.8rem;color:var(--mist-2);letter-spacing:.1em}
+.case-item .ttl{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-width:0}
+.case-item .ttl b{font-family:var(--f-display);font-weight:600;font-size:1.08rem}
+.case-item .ttl small{color:var(--mist);font-size:.92rem}
+.case-item .plus{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong)}
+.case-item .plus::before,.case-item .plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--white);transform:translate(-50%,-50%);transition:transform .25s}
+.case-item .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.case-item[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.case-item summary:hover .plus{background:rgba(13,33,72,.05)}
+.case-item .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-top:1px solid var(--line)}
+@media (max-width:640px){.case-item .pair{grid-template-columns:1fr}}
+.case-item figure{margin:0;position:relative;aspect-ratio:4/3;background:var(--navy-900)}
+.case-item figure img{width:100%;height:100%;object-fit:cover}
+.case-item figure span{position:absolute;top:10px;left:10px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:7px;background:rgba(5,13,31,.8);color:#fff}
+.case-item figure.after span{background:var(--gold);color:var(--gold-ink)}
+
+/* ===== Thème clair : fond blanc cassé au lieu du bleu nuit ===== */
+:root{
+  --navy-950:#f7fafd; --navy-900:#edf3fa; --navy-800:#e0eaf6; --navy-700:#cddcee;
+  --line:rgba(13,33,72,.11); --line-strong:rgba(13,33,72,.22);
+  --white:#0c1d3b; --mist:#4a5e7f; --mist-2:#6b7d9b;
+  --gold:#b88a2b; --gold-ink:#1a1305; --cyan:#0b86a0;
+  color-scheme:light;
+}
+/* le hero (vidéo) garde ses couleurs claires sur fond sombre */
+.hero{color:var(--white);--white:#f5f8fd; --mist:#cbd6ea; --mist-2:#a9b8d3; --gold:#d8b46a; --cyan:#62d6e8; --line-strong:rgba(173,196,235,.28)}
+body::before{background:var(--navy-950)}
+.site-header{background:rgba(247,250,253,.88);box-shadow:0 1px 0 var(--line)}
+.nav a[aria-current="page"]{background:rgba(13,33,72,.07)}
+.btn-ghost{background:rgba(13,33,72,.05)} .btn-ghost:hover{background:rgba(13,33,72,.1)}
+.hero .btn-ghost{background:rgba(255,255,255,.06)} .hero .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero .status{background:rgba(5,13,31,.6)}
+.page-hero{background:radial-gradient(1000px 400px at 85% -10%,rgba(11,134,160,.08),transparent 60%),radial-gradient(800px 380px at 0% 0%,rgba(184,138,43,.07),transparent 60%)}
+.svc,.aid article,.channel,.demo3d,.map-card{background:#fff;box-shadow:0 1px 2px rgba(13,33,72,.04)}
+.svc.urgent{background:linear-gradient(180deg,rgba(11,134,160,.08),#fff);border-color:rgba(11,134,160,.4)}
+.urg-band{background:#fff;border-color:rgba(11,134,160,.3);box-shadow:0 1px 2px rgba(13,33,72,.04)}
+.svc li,.aid ul{color:#33466a}
+.svc .ico{background:rgba(11,134,160,.09)}
+.aid h3 span{border-color:rgba(184,138,43,.45)}
+.pillars>div,.creds>div{background:#fff}
+.photo figcaption,.gallery span,.map-card .map-label{color:#fff}
+.lb-close{color:#fff;background:rgba(255,255,255,.12)}
+.lightbox figcaption{color:#cbd6ea}
+.ch-ig .ch-ico,.ch-ig .go{color:#b5336f}
+.copy{color:var(--mist)}
+.demo3d iframe{color-scheme:light}
+
+/* ===== Couleurs par section : chaque zone a sa teinte douce ===== */
+.tone-1{--tone:#f7fafd}.tone-2{--tone:#e6f1fb}.tone-3{--tone:#fcf4e4}.tone-4{--tone:#e5f5ee}.tone-5{--tone:#f1ecfa}.tone-6{--tone:#fdeae4}
+.section[class*="tone-"]{background:var(--tone)}
+.page-hero{background-color:#e6f1fb}
+[data-page="clinique"] .page-hero{background-color:#e3eefa}
+[data-page="services"] .page-hero{background-color:#e1f3ea}
+[data-page="urgences"] .page-hero{background-color:#fbe8e1}
+[data-page="galerie"] .page-hero{background-color:#eee8f9}
+[data-page="contact"] .page-hero{background-color:#faf0d9}
+.trust{background:#f7fafd}
+.tone-2 .svc,.tone-3 .aid article{background:#fff}
+.site-footer{background:#0c1d3b;--white:#f5f8fd;--mist:#a9b8d3;--mist-2:#7d8fb0;--line:rgba(173,196,235,.16);--line-strong:rgba(173,196,235,.3);--gold:#d8b46a;--cyan:#62d6e8}
+
+/* ===== Photo de profil ===== */
+.doc-head{display:flex;align-items:center;gap:20px}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 20px -6px rgba(13,33,72,.35);flex:none}
+@media (max-width:520px){.doc-head{flex-direction:column;align-items:flex-start}}
+
+/* ===== Bouton de langue ===== */
+.lang-btn{min-height:42px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--white);font:700 .85rem var(--f-body);letter-spacing:.06em;cursor:pointer;transition:background .2s}
+.lang-btn:hover{background:rgba(13,33,72,.06)}
+.site-header .bar{gap:12px}
+@media (max-width:960px){.lang-btn{margin-inline-start:auto}}
+
+/* ===== Arabe / RTL ===== */
+html[lang="ar"]{--f-display:"Cairo",ui-sans-serif,system-ui,sans-serif;--f-body:"Cairo",ui-sans-serif,system-ui,sans-serif;--f-mono:"Cairo",ui-sans-serif,system-ui,sans-serif}
+html[lang="ar"] body{line-height:1.8}
+html[lang="ar"] *{letter-spacing:0!important}
+html[lang="ar"] .eyebrow,html[lang="ar"] .kind,html[lang="ar"] .hero-loc{text-transform:none}
+html[lang="ar"] .hero h1{line-height:1.05}
+html[lang="ar"] .hero h1 em{line-height:1.5;font-style:normal}
+html[dir="rtl"] .note{border-left:0;border-right:2px solid var(--gold);padding-left:0;padding-right:12px}
+html[dir="rtl"] .aid ul{padding-left:0;padding-right:18px}
+html[dir="rtl"] .hours td:last-child{text-align:left}
+html[dir="rtl"] .hero::after{background:linear-gradient(270deg,rgba(5,13,31,.82) 0%,rgba(5,13,31,.5) 30%,rgba(5,13,31,.08) 58%,rgba(5,13,31,0) 100%),linear-gradient(180deg,rgba(5,13,31,.35) 0%,rgba(5,13,31,0) 22%,rgba(5,13,31,0) 80%,rgba(5,13,31,.55) 100%)}
+@media(max-width:860px){html[dir="rtl"] .hero::after{background:linear-gradient(180deg,rgba(5,13,31,.3) 0%,rgba(5,13,31,0) 25%,rgba(5,13,31,.55) 60%,rgba(5,13,31,.92) 100%)}}
+html[dir="rtl"] svg:has(> use[href="#i-arrow"]){transform:scaleX(-1)}
+html[dir="rtl"] .phone-big,html[dir="rtl"] .mono,html[dir="rtl"] .handle{direction:ltr;text-align:right}
+html[dir="rtl"] .fab{right:auto;left:calc(18px + env(safe-area-inset-left,0px))}
+html[lang="ar"] .steps li::before{content:"الخطوة " counter(s)}
+html[dir="rtl"] .case-item .ttl{text-align:right}
+html[dir="rtl"] .brand-name,html[dir="rtl"] .brand-name small{direction:ltr;text-align:left}
+
+/* ===== En-tête sombre (comme la première page animée) ===== */
+.site-header{--white:#f5f8fd;--mist:#a9b8d3;--mist-2:#7d8fb0;--line:rgba(173,196,235,.14);--line-strong:rgba(173,196,235,.28);--gold:#d8b46a;--cyan:#62d6e8;color:var(--white);background:rgba(8,22,49,.94);box-shadow:none}
+.site-header .nav a[aria-current="page"]{background:rgba(255,255,255,.07)}
+.site-header .lang-btn{background:rgba(255,255,255,.08);color:var(--white)}
+.site-header .lang-btn:hover{background:rgba(255,255,255,.16)}
+@media (max-width:960px){.site-header .nav{background:#081631}}
+</style>
+
+</head>
+<body>
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.6-.3Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11 11 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.8 1.8 0 0 1-1.9 1.8A16.5 16.5 0 0 1 3.2 5.4 1.8 1.8 0 0 1 5 3.5Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 18h14v3H5zM12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4"/></g></symbol>
+    <symbol id="i-implant" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5c1.5-.8 3.2-.2 5 .5 1.8-.7 3.5-1.3 5-.5 1.6.9 1.6 3.4 1 5.5H6c-.6-2.1-.6-4.6 1-5.5Z"/><path d="M8.5 11.5h7M9 14h6M9.5 16.5h5M10.2 19h3.6M12 19v2"/></g></symbol>
+    <symbol id="i-ortho" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="4.2" height="8" rx="1.6"/><rect x="9.9" y="8" width="4.2" height="8" rx="1.6"/><rect x="16.8" y="8" width="4.2" height="8" rx="1.6"/><path d="M2 12h20" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></g></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 4c2-1 3.7 0 5.5.6C13.8 4 15.5 3 17.5 4 20 5.4 19.4 9.5 18 13c-1 2.6-1.2 7-3 7-1.5 0-1.4-4.5-3-4.5S10.5 20 9 20c-1.8 0-2-4.4-3-7-1.4-3.5-2-7.6.5-9Z"/></g></symbol>
+    <symbol id="i-xray" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M8 21h8M12 18v3M8 9.5c1-1 2.5-1 4 0 1.5-1 3-1 4 0M9 13h6" stroke-linecap="round"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#accueil" aria-label="Bahia Smile — accueil">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d2148" stroke="rgba(173,196,235,.28)"/><path d="M11 17c2.5 6 15.5 6 18 0" fill="none" stroke="#d8b46a" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11.5" r="2.2" fill="#62d6e8"/></svg>
+      <span class="brand-name">Bahia Smile<small>Dr. ADDA · Oran</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#accueil" data-route="accueil">Accueil</a>
+      <a href="#clinique" data-route="clinique">La Clinique</a>
+      <a href="#services" data-route="services">Nos Soins</a>
+      <a href="#urgences" data-route="urgences" class="nav-urg">Urgences H24</a>
+      <a href="#galerie" data-route="galerie">Galerie</a>
+      <a href="#contact" data-route="contact">Contact</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Changer de langue / تغيير اللغة">AR</button>
+    <a class="btn btn-gold btn-sm header-cta" href="https://wa.me/213550555099" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Rendez-vous</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ============ ACCUEIL ============ -->
+<section class="page" data-page="accueil">
+  <div class="hero">
+    <img class="hero-poster" src="media/hero-poster.webp" alt="" aria-hidden="true">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.webp" aria-hidden="true">
+      <source src="media/hero-clinic.mp4" type="video/mp4">
+    </video>
+    <div class="wrap hero-inner">
+      <p class="hero-loc">Oran · Rond-Point El Bahia</p>
+      <h1>Bahia Smile <em>Votre sourire, jour et nuit.</em></h1>
+      <p class="lede">Clinique dentaire du Dr. ADDA : implantologie, orthodontie, esthétique et urgences dentaires H24, 7 jours sur 7.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="https://wa.me/213550555099" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Prendre rendez-vous</a>
+        <a class="btn btn-ghost" href="#services">Découvrir nos soins</a>
+      </div>
+      <div class="status" role="status"><span class="dot" data-status-dot></span><span data-status-text>Urgences dentaires H24</span></div>
+    </div>
+    <button class="scroll-cue" id="scrollCue" aria-label="Défiler vers le bas">Scroll<i></i></button>
+  </div>
+
+  <div class="wrap">
+    <div class="trust reveal">
+      <div><b>H24</b><span>Service d'urgences dentaires</span></div>
+      <div><b>7j/7</b><span>Ouvert de 09:00 à minuit</span></div>
+      <div><b>6</b><span>Spécialités sous un même toit</span></div>
+      <div><b>El Bahia</b><span>Rond-Point El Bahia, Oran</span></div>
+    </div>
+  </div>
+
+  <section class="section tone-1">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Nos soins</p><h2>Des soins complets, de l'urgence à l'esthétique</h2></div>
+        <a class="link-arrow" href="#services">Voir tous les soins <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="svc-grid" data-services="short"></div>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORER EN 3D ============ -->
+  <section class="section tone-2" id="explorer3d">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Explorer en 3D</p><h2>Montrez-nous la dent qui vous préoccupe</h2></div>
+        <p class="lede" style="max-width:46ch">Faites pivoter le modèle, touchez la dent concernée et décrivez votre besoin : votre demande arrive sur WhatsApp, prête pour un rendez-vous.</p>
+      </div>
+      <div class="demo3d reveal">
+        <iframe id="demo3d" src="dental-3d-demo.html?embed=1" title="Modèle 3D interactif : choisissez votre dent et préparez votre demande de rendez-vous" loading="lazy"></iframe>
+        <div class="demo3d-fallback" id="demo3dFallback" hidden>
+          <h3>Le module 3D n'a pas pu se charger</h3>
+          <p class="muted">Décrivez simplement votre besoin sur WhatsApp : on vous répond avec un créneau de rendez-vous.</p>
+          <a class="btn btn-wa" href="https://wa.me/213550555099" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px">Cet outil prépare votre demande de rendez-vous. Seul un examen clinique permet de poser un diagnostic.</p>
+    </div>
+  </section>
+
+
+  <section class="section tone-3" id="resultats">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Cas cliniques</p><h2>Des situations réelles. Des résultats singuliers.</h2></div><p class="lede" style="max-width:44ch">Ouvrez un cas pour voir les photographies avant et après. Chaque situation est individuelle.</p></div>
+      <div class="cases" data-cases></div>
+      <p class="note" style="margin-top:20px">Photographies fournies par le cabinet. Les cadrages et les angles diffèrent : les images ne sont pas superposées. Elles montrent des cas individuels ; les résultats varient selon la situation clinique.</p>
+    </div>
+  </section>
+  <section class="section tone-4">
+    <div class="wrap split">
+      <figure class="photo reveal" style="margin:0;max-width:480px"><img src="media/dr-adda.webp" alt="Portrait de la Dr. ADDA Nadjet" loading="lazy" style="aspect-ratio:4/5;object-position:50% 30%"><figcaption>Dr. ADDA Nadjet</figcaption></figure>
+      <div class="stack reveal">
+        <p class="eyebrow">Le praticien</p>
+        <h2>Le Dr. ADDA Nadjet et son équipe</h2>
+        <p class="lede">Au Bahia Smile, chaque patient est reçu par le Dr. ADDA Nadjet, formée en implantologie, chirurgie buccale, facettes céramiques, blanchiment et sédation consciente au MEOPA. On prend le temps d'expliquer le diagnostic, les options et le coût avant de commencer.</p>
+        <p class="muted">Que vous veniez pour une douleur soudaine à 2h du matin, un contrôle de routine ou un projet d'implant ou d'aligneurs, vous êtes suivi par la même équipe, du premier rendez-vous au contrôle final.</p>
+        <div class="btn-row" style="margin-top:6px">
+          <a class="btn btn-gold" href="https://wa.me/213550555099" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Prendre rendez-vous</a>
+          <a class="btn btn-ghost" href="#clinique">Ses formations</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-6">
+    <div class="wrap">
+      <div class="urg-band reveal">
+        <div class="stack" style="gap:10px">
+          <p class="eyebrow">Urgence dentaire ?</p>
+          <h2>Douleur, dent cassée, abcès : appelez-nous à toute heure.</h2>
+          <p class="phone-big">0550 55 50 99</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="tel:+213550555099"><svg><use href="#i-tel"/></svg>Appeler</a>
+          <a class="btn btn-wa" href="https://wa.me/213550555099" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CLINIQUE ============ -->
+<section class="page" data-page="clinique">
+  <div class="page-hero"><div class="wrap">
+    <p class="eyebrow">La Clinique</p>
+    <h1>La villa bleue du Rond-Point El Bahia</h1>
+    <p class="lede">Une clinique installée dans une villa d'angle, pensée pour que vous vous sentiez accueilli dès la porte : salle d'attente lumineuse, cabinets clairs et équipements récents.</p>
+  </div></div>
+
+  <section class="section tone-1">
+    <div class="wrap split">
+      <figure class="photo reveal" style="margin:0"><img src="media/facade.webp" alt="Façade bleue de la clinique au Rond-Point El Bahia"><figcaption>Villa bleue · Porte D</figcaption></figure>
+      <div class="stack reveal">
+        <h2>Facile à trouver, facile d'accès</h2>
+        <p class="muted">La clinique occupe la villa bleue au coin, en dessous de l'hôtel, au Rond-Point El Bahia. L'entrée se fait par la Porte D.</p>
+        <dl class="facts">
+          <div><dt>Adresse</dt><dd>Villa bleue de coin, au-dessous de l'hôtel, Porte D, Rond-Point El Bahia, Oran</dd></div>
+          <div><dt>Horaires</dt><dd>7j/7 de 09:00 à 00:00 (dimanche dès 08:30)</dd></div>
+          <div><dt>Urgences</dt><dd>Service d'urgences dentaires H24</dd></div>
+          <div><dt>Téléphone</dt><dd class="mono">+213 550 55 50 99</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-4">
+    <div class="wrap">
+      <div class="section-head reveal"><div><p class="eyebrow">Nos engagements</p><h2>Hygiène, technologie, confort</h2></div></div>
+      <div class="pillars reveal">
+        <div><svg width="28" height="28" style="color:var(--cyan)"><use href="#i-spark"/></svg><h3>Hygiène et stérilisation</h3><p>Instruments stérilisés entre chaque patient, matériel à usage unique quand c'est possible, surfaces désinfectées après chaque soin.</p></div>
+        <div><svg width="28" height="28" style="color:var(--cyan)"><use href="#i-xray"/></svg><h3>Imagerie numérique</h3><p>Radiologie numérique sur place pour un diagnostic rapide et précis, sans vous envoyer ailleurs pour vos clichés.</p></div>
+        <div><svg width="28" height="28" style="color:var(--cyan)"><use href="#i-crown"/></svg><h3>Confort du patient</h3><p>Salle d'attente calme, explications claires à chaque étape et anesthésie adaptée. Le Dr. ADDA Nadjet est formée à la sédation consciente au MEOPA pour les patients anxieux.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-5">
+    <div class="wrap split">
+      <figure class="photo reveal" style="margin:0"><img src="media/cabinet-bleu.webp" alt="Cabinet de soins avec fauteuil bleu et diplômes au mur" loading="lazy"><figcaption>Cabinet de soins</figcaption></figure>
+      <div class="stack reveal">
+        <p class="eyebrow">Équipement</p>
+        <h2>Des cabinets clairs et bien équipés</h2>
+        <p class="muted">Fauteuils récents, éclairage opératoire, écran au fauteuil pour vous montrer vos clichés, lampe de blanchiment et rangements stériles. Les diplômes du Dr. ADDA Nadjet sont affichés au mur du cabinet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-3">
+    <div class="wrap">
+      <div class="section-head"><div class="doc-head"><img class="avatar" src="media/dr-adda-avatar.webp" alt="Portrait de la Dr. ADDA Nadjet" width="88" height="88"><div><p class="eyebrow">Le Dr. ADDA Nadjet</p><h2>Neuf formations, affichées à l'entrée du cabinet</h2></div></div></div>
+      <div class="creds"><div><span class="yr">2025</span><span class="kind">Attestation</span><b>Arab International Endodontic Symposium</b></div><div><span class="yr">2025</span><span class="kind">Attestation</span><b>La sédation consciente au MEOPA</b></div><div><span class="yr">2024</span><span class="kind">Attestation</span><b>Prise d'empreinte en implantologie</b></div><div><span class="yr">2016</span><span class="kind">Certificat</span><b>Blanchiment dentaire et Uveneer</b></div><div><span class="yr">2016</span><span class="kind">Attestation</span><b>Facettes en céramique</b></div><div><span class="yr">&nbsp;</span><span class="kind">Attestation</span><b>Chirurgie buccale</b></div><div><span class="yr">&nbsp;</span><span class="kind">Formation</span><b>Élongation coronaire</b></div><div><span class="yr">&nbsp;</span><span class="kind">Certificat de spécialisation</span><b>Esthétique sans chirurgie, niveau 2</b></div><div><span class="yr">&nbsp;</span><span class="kind">Formation</span><b>Implantologie orale</b></div></div>
+    </div>
+  </section>
+
+  <section class="section tone-2">
+    <div class="wrap split">
+      <div class="stack reveal">
+        <p class="eyebrow">Accueil</p>
+        <h2>Une salle d'attente lumineuse</h2>
+        <p class="muted">Dès l'entrée, notre équipe vous accueille au comptoir, ouvre votre dossier et vous oriente. Les informations sur nos soins, de l'orthodontie à la radiologie, sont affichées pour que vous sachiez ce que nous proposons.</p>
+        <div class="btn-row"><a class="btn btn-ghost" href="#galerie">Voir la galerie</a></div>
+      </div>
+      <figure class="photo reveal" style="margin:0"><img src="media/accueil.webp" alt="Salle d'attente et comptoir d'accueil" loading="lazy"><figcaption>Accueil & salle d'attente</figcaption></figure>
+    </div>
+  </section>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="page" data-page="services">
+  <div class="page-hero"><div class="wrap">
+    <p class="eyebrow">Nos Soins</p>
+    <h1>Six spécialités, une seule équipe</h1>
+    <p class="lede">Du soulagement immédiat d'une douleur à la transformation complète d'un sourire, voici ce que nous réalisons à la clinique.</p>
+  </div></div>
+  <section class="section tone-1">
+    <div class="wrap">
+      <div class="svc-grid" data-services="full"></div>
+      <div class="split" style="margin-top:56px">
+        <figure class="photo" style="margin:0;max-width:460px"><img src="media/flex.webp" alt="Prothèse partielle flexible Partial Flex avec son certificat de garantie" loading="lazy" style="aspect-ratio:4/5"><figcaption>Prothèse Partial Flex</figcaption></figure>
+        <div class="stack">
+          <p class="eyebrow">Prothèses amovibles</p>
+          <h2>Des prothèses partielles flexibles, sans crochets métalliques</h2>
+          <p class="muted">Nous posons des prothèses partielles flexibles Partial Flex : plus légères et plus discrètes qu'un appareil classique, elles épousent la gencive. Chaque prothèse est remise avec son certificat de garantie numéroté.</p>
+          <div class="btn-row"><a class="btn btn-wa" href="https://wa.me/213550555099?text=Bonjour%2C%20je%20souhaite%20un%20rendez-vous%20pour%20une%20proth%C3%A8se." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Demander un rendez-vous</a></div>
+        </div>
+      </div>
+      <div class="urg-band reveal" style="margin-top:56px">
+        <div class="stack" style="gap:10px">
+          <h2>Vous ne savez pas quel soin il vous faut ?</h2>
+          <p class="muted">Envoyez-nous un message en décrivant votre besoin. On vous répond et on vous propose un rendez-vous de consultation.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="#accueil" data-scroll="explorer3d">Choisir ma dent en 3D</a>
+          <a class="btn btn-wa" href="https://wa.me/213550555099" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/bahia_smile_dr_adda" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ URGENCES ============ -->
+<section class="page" data-page="urgences">
+  <div class="page-hero"><div class="wrap">
+    <p class="eyebrow">Urgences dentaires H24</p>
+    <h1>Une douleur ne prévient pas. Nous répondons à toute heure.</h1>
+    <p class="phone-big" style="margin-block:6px 18px">+213 550 55 50 99</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="tel:+213550555099"><svg><use href="#i-tel"/></svg>Appeler maintenant</a>
+      <a class="btn btn-wa" href="https://wa.me/213550555099?text=Bonjour%2C%20j%27ai%20une%20urgence%20dentaire." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Urgence sur WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/bahia_smile_dr_adda" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
+      <button class="copy" data-copy="+213550555099" style="align-self:center">Copier le numéro</button>
+    </div>
+  </div></div>
+
+  <section class="section tone-1">
+    <div class="wrap">
+      <div class="section-head reveal"><div><p class="eyebrow">Notre protocole</p><h2>Comment se passe une urgence</h2></div></div>
+      <ol class="steps reveal" style="padding:0;margin:0">
+        <li><h3>Contactez-nous</h3><p>Appelez ou écrivez sur WhatsApp au 0550 55 50 99. Décrivez la douleur, depuis quand, et envoyez une photo si vous le pouvez.</p></li>
+        <li><h3>On vous oriente</h3><p>Nous évaluons l'urgence, vous donnons les premiers gestes à faire et vous indiquons quand venir.</p></li>
+        <li><h3>Prise en charge</h3><p>À votre arrivée, examen et radio si nécessaire, puis soin pour soulager la douleur et traiter la cause.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tone-3">
+    <div class="wrap">
+      <div class="section-head reveal"><div><p class="eyebrow">Premiers gestes</p><h2>En attendant votre rendez-vous</h2></div></div>
+      <div class="aid reveal">
+        <article><h3><span>DENT</span>Dent cassée ou expulsée</h3><ul><li>Récupérez la dent en la tenant par la couronne, jamais par la racine.</li><li>Rincez-la brièvement sans frotter, conservez-la dans du lait ou dans votre salive.</li><li>Venez immédiatement : les premières minutes comptent pour la sauver.</li></ul></article>
+        <article><h3><span>DOULEUR</span>Rage de dents</h3><ul><li>Rincez à l'eau tiède et retirez délicatement les débris avec du fil dentaire.</li><li>Ne posez jamais d'aspirine directement sur la gencive.</li><li>Contactez-nous, surtout si la douleur vous réveille la nuit.</li></ul></article>
+        <article><h3><span>GONFLEMENT</span>Abcès ou joue enflée</h3><ul><li>Appliquez du froid à l'extérieur de la joue, 15 minutes à la fois.</li><li>N'appliquez pas de chaleur.</li><li>Fièvre ou gêne pour avaler : appelez-nous sans attendre.</li></ul></article>
+        <article><h3><span>SAIGNEMENT</span>Saignement après un soin</h3><ul><li>Mordez sur une compresse propre pendant 20 à 30 minutes.</li><li>Évitez de cracher, de rincer fort et de fumer.</li><li>Si le saignement continue, appelez-nous.</li></ul></article>
+      </div>
+      <p class="note" style="margin-top:24px">Ces conseils ne remplacent pas un examen. En cas de traumatisme important du visage, de difficulté à respirer ou d'hémorragie, rendez-vous aux urgences hospitalières.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="page" data-page="galerie">
+  <div class="page-hero"><div class="wrap">
+    <p class="eyebrow">Galerie</p>
+    <h1>Visitez la clinique avant votre rendez-vous</h1>
+    <p class="lede">Nos cabinets, l'espace d'attente et la façade.</p>
+  </div></div>
+  <section class="section tone-2">
+    <div class="wrap">
+      <div class="gallery" id="gallery">
+        <button class="g-a" data-cap="Cabinet de soins · fauteuil et diplômes du Dr. ADDA Nadjet"><img src="media/cabinet-bleu.webp" alt="Cabinet de soins au fauteuil bleu" loading="lazy"><span>Cabinet de soins</span></button>
+        <button class="g-b" data-cap="En consultation"><img src="media/consultation.webp" alt="Consultation au fauteuil" loading="lazy" style="object-position:62% 40%"><span>En consultation</span></button>
+        <button class="g-c" data-cap="Véranda d'entrée"><img src="media/salle-veranda.webp" alt="Espace d'attente vitré" loading="lazy"><span>Véranda</span></button>
+        <button class="g-d" data-cap="Prothèse partielle flexible Partial Flex"><img src="media/flex.webp" alt="Prothèse Partial Flex" loading="lazy" style="object-position:50% 30%"><span>Partial Flex</span></button>
+        <button class="g-e" data-cap="Façade · villa bleue, Rond-Point El Bahia"><img src="media/facade.webp" alt="Façade de la clinique" loading="lazy"><span>Façade</span></button>
+        <button class="g-f" data-cap="Salle d'attente et comptoir d'accueil"><img src="media/accueil.webp" alt="Salle d'attente" loading="lazy"><span>Accueil</span></button>
+        <button class="g-g" data-cap="Second cabinet de soins"><img src="media/cabinet.webp" alt="Cabinet de soins lumineux" loading="lazy"><span>Cabinet</span></button>
+      </div>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn btn-ghost" href="https://www.instagram.com/bahia_smile_dr_adda" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Plus de photos sur Instagram</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@docteuraddanadjet" target="_blank" rel="noopener">Vidéos sur TikTok</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" data-page="contact">
+  <div class="page-hero"><div class="wrap">
+    <p class="eyebrow">Contact & réservation directe</p>
+    <h1>Un message suffit pour prendre rendez-vous</h1>
+    <p class="lede">Pas de formulaire. Choisissez le canal que vous préférez, on vous répond directement.</p>
+  </div></div>
+  <section class="section tone-1">
+    <div class="wrap">
+      <div class="channels">
+        <a class="channel ch-wa reveal" href="https://wa.me/213550555099?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">
+          <span class="ch-ico"><svg><use href="#i-wa"/></svg></span>
+          <h3>WhatsApp</h3>
+          <p>Le plus rapide pour réserver. Indiquez le soin souhaité et vos disponibilités.</p>
+          <span class="handle">+213 550 55 50 99</span>
+          <span class="go">Ouvrir la discussion <svg width="18" height="18"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="channel ch-ig reveal" href="https://www.instagram.com/bahia_smile_dr_adda" target="_blank" rel="noopener">
+          <span class="ch-ico"><svg><use href="#i-ig"/></svg></span>
+          <h3>Instagram</h3>
+          <p>Envoyez-nous un message direct et découvrez nos cas et nos actualités.</p>
+          <span class="handle">@bahia_smile_dr_adda</span>
+          <span class="go">Envoyer un message <svg width="18" height="18"><use href="#i-arrow"/></svg></span>
+        </a>
+        <div class="channel ch-tel reveal">
+          <span class="ch-ico"><svg><use href="#i-tel"/></svg></span>
+          <h3>Téléphone & urgences</h3>
+          <p>Joignable pour les urgences dentaires H24, 7 jours sur 7.</p>
+          <span class="handle phone-big" style="font-size:1.35rem">+213 550 55 50 99</span>
+          <div class="btn-row"><a class="btn btn-sm btn-gold" href="tel:+213550555099"><svg><use href="#i-tel"/></svg>Appeler</a><button class="copy" data-copy="+213550555099">Copier</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-4">
+    <div class="wrap split" style="align-items:start">
+      <div class="map-card reveal">
+        <div class="map-visual" aria-hidden="true"><span class="pin"><svg><use href="#i-pin"/></svg></span><span class="map-label">Rond-Point El Bahia</span></div>
+        <div class="map-body">
+          <h3 style="font-size:1.15rem">Nous trouver</h3>
+          <p class="muted">Villa bleue de coin, au-dessous de l'hôtel, Porte D, Rond-Point El Bahia, Oran, Algérie.</p>
+          <div class="btn-row"><a class="btn btn-ghost btn-sm" href="https://maps.app.goo.gl/95a2L1kE4zKxM2j99" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Ouvrir dans Google Maps</a></div>
+        </div>
+      </div>
+      <div class="stack reveal">
+        <p class="eyebrow">Horaires</p>
+        <h2 style="font-size:1.8rem">Ouvert 7 jours sur 7</h2>
+        <table class="hours" id="hours">
+          <tbody>
+            <tr data-day="0"><td>Dimanche</td><td>08:30 – 00:00</td></tr>
+            <tr data-day="1"><td>Lundi</td><td>09:00 – 00:00</td></tr>
+            <tr data-day="2"><td>Mardi</td><td>09:00 – 00:00</td></tr>
+            <tr data-day="3"><td>Mercredi</td><td>09:00 – 00:00</td></tr>
+            <tr data-day="4"><td>Jeudi</td><td>09:00 – 00:00</td></tr>
+            <tr data-day="5"><td>Vendredi</td><td>09:00 – 00:00</td></tr>
+            <tr data-day="6"><td>Samedi</td><td>09:00 – 00:00</td></tr>
+          </tbody>
+        </table>
+        <p class="note">En dehors de ces horaires, le service d'urgences dentaires reste joignable H24 au 0550 55 50 99.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#accueil" style="margin-bottom:14px"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d2148" stroke="rgba(173,196,235,.28)"/><path d="M11 17c2.5 6 15.5 6 18 0" fill="none" stroke="#d8b46a" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11.5" r="2.2" fill="#62d6e8"/></svg><span class="brand-name" style="color:var(--white)">Bahia Smile<small>Clinique dentaire du Dr. ADDA Nadjet</small></span></a>
+        <p style="max-width:34ch">Dentiste H24 à Oran. Villa bleue, Porte D, Rond-Point El Bahia.</p>
+      </div>
+      <div><h4>Pages</h4><a href="#clinique">La Clinique</a><a href="#services">Nos Soins</a><a href="#urgences">Urgences H24</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a></div>
+      <div><h4>Contact</h4><a href="https://wa.me/213550555099" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/bahia_smile_dr_adda" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@docteuraddanadjet" target="_blank" rel="noopener">TikTok</a><a href="tel:+213550555099" class="mono">+213 550 55 50 99</a></div>
+      <div><h4>Horaires</h4><p>7j/7 · 09:00 – 00:00</p><p>Dimanche dès 08:30</p><p style="color:var(--cyan)">Urgences H24</p></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year">2026</span> Bahia Smile — Clinique Dentaire du Dr. ADDA</span><span>Rond-Point El Bahia, Oran, Algérie</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/213550555099" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  const AR={"Dr. ADDA · Oran": "Dr. ADDA · وهران", "Accueil": "الرئيسية", "La Clinique": "العيادة", "Nos Soins": "خدماتنا", "Urgences H24": "الاستعجالات 24/24", "Galerie": "المعرض", "Contact": "اتصل بنا", "Rendez-vous": "حجز موعد", "Oran · Rond-Point El Bahia": "وهران · دوار البهية", "Votre sourire, jour et nuit.": "ابتسامتك، ليلاً ونهاراً.", "Clinique dentaire du Dr. ADDA : implantologie, orthodontie, esthétique et urgences dentaires H24, 7 jours sur 7.": "عيادة الدكتورة ADDA لطب الأسنان: زراعة الأسنان، تقويم الأسنان، التجميل واستعجالات الأسنان على مدار الساعة، 7 أيام في الأسبوع.", "Prendre rendez-vous": "احجز موعدك", "Découvrir nos soins": "اكتشف خدماتنا", "Scroll": "مرّر", "H24": "24/24", "Service d'urgences dentaires": "خدمة استعجالات الأسنان", "7j/7": "7/7", "Ouvert de 09:00 à minuit": "مفتوح من 09:00 إلى منتصف الليل", "Spécialités sous un même toit": "تخصصات تحت سقف واحد", "El Bahia": "البهية", "Rond-Point El Bahia, Oran": "دوار البهية، وهران", "Nos soins": "خدماتنا", "Des soins complets, de l'urgence à l'esthétique": "رعاية متكاملة، من الاستعجال إلى التجميل", "Voir tous les soins": "عرض كل الخدمات", "Urgences Dentaires H24": "استعجالات الأسنان 24/24", "Rage de dents, abcès, dent cassée ou expulsée : prise en charge à toute heure, 7 jours sur 7.": "ألم الأسنان، الخراج، سن مكسورة أو مقلوعة: نتكفل بك في أي ساعة، 7 أيام في الأسبوع.", "Protocole d'urgence": "بروتوكول الاستعجال", "Implantologie & Chirurgie": "زراعة الأسنان والجراحة", "Remplacez une ou plusieurs dents manquantes par des implants fixes, solides et naturels.": "عوّض سناً أو عدة أسنان مفقودة بزرعات ثابتة ومتينة وبمظهر طبيعي.", "En savoir plus": "اعرف المزيد", "Orthodontie": "تقويم الأسنان", "Alignez vos dents avec des bagues multi-attaches ou des aligneurs invisibles Smile.": "رتّب أسنانك بالتقويم المعدني أو بالتقويم الشفاف غير المرئي Smile.", "Esthétique & Blanchiment Pro": "التجميل وتبييض الأسنان", "Un sourire plus clair et plus harmonieux grâce au blanchiment professionnel et aux facettes.": "ابتسامة أنصع وأكثر انسجاماً بفضل التبييض الاحترافي والقشور التجميلية.", "Prothèses Fixes & Amovibles": "التركيبات الثابتة والمتحركة", "Couronnes, bridges et appareils amovibles pour retrouver confort de mastication et sourire.": "تيجان وجسور وأطقم متحركة لاستعادة راحة المضغ والابتسامة.", "Radiologie & Imagerie Numérique": "الأشعة والتصوير الرقمي", "Diagnostic précis sur place grâce à la radiologie numérique, moins irradiante.": "تشخيص دقيق في عين المكان بفضل الأشعة الرقمية الأقل إشعاعاً.", "Explorer en 3D": "استكشف بالـ 3D", "Montrez-nous la dent qui vous préoccupe": "أرنا السن التي تقلقك", "Faites pivoter le modèle, touchez la dent concernée et décrivez votre besoin : votre demande arrive sur WhatsApp, prête pour un rendez-vous.": "دوّر النموذج، المس السن المعنية وصف حاجتك: يصلنا طلبك عبر واتساب جاهزاً لتحديد موعد.", "Le module 3D n'a pas pu se charger": "تعذّر تحميل النموذج ثلاثي الأبعاد", "Décrivez simplement votre besoin sur WhatsApp : on vous répond avec un créneau de rendez-vous.": "صف حاجتك ببساطة عبر واتساب وسنرد عليك بموعد مناسب.", "Écrire sur WhatsApp": "راسلنا على واتساب", "Cet outil prépare votre demande de rendez-vous. Seul un examen clinique permet de poser un diagnostic.": "تساعدك هذه الأداة على تحضير طلب موعدك. الفحص السريري وحده يسمح بوضع التشخيص.", "Cas cliniques": "حالات سريرية", "Des situations réelles. Des résultats singuliers.": "حالات حقيقية. نتائج فريدة.", "Ouvrez un cas pour voir les photographies avant et après. Chaque situation est individuelle.": "افتح أي حالة لمشاهدة الصور قبل وبعد العلاج. كل حالة تختلف عن غيرها.", "Arcade complète": "قوس كامل", "Réhabilitation globale": "تأهيل شامل", "Avant": "قبل", "Après": "بعد", "Sourire": "الابتسامة", "Harmonie et luminosité": "انسجام ولمعان", "Vue frontale": "منظر أمامي", "Restaurations antérieures": "ترميمات الأسنان الأمامية", "Secteur antérieur": "المنطقة الأمامية", "Réhabilitation prothétique": "تأهيل تعويضي", "Blanchiment dentaire": "تبييض الأسنان", "Éclaircissement du sourire": "تفتيح الابتسامة", "Photographies fournies par le cabinet. Les cadrages et les angles diffèrent : les images ne sont pas superposées. Elles montrent des cas individuels ; les résultats varient selon la situation clinique.": "صور مقدمة من العيادة. تختلف زوايا التصوير والإطار، فالصور غير متطابقة تماماً. هي تعرض حالات فردية، وتختلف النتائج حسب الوضعية السريرية.", "En consultation": "أثناء الاستشارة", "Le praticien": "الطبيبة", "Le Dr. ADDA Nadjet et son équipe": "الدكتورة ADDA Nadjet وفريقها", "Au Bahia Smile, chaque patient est reçu par le Dr. ADDA Nadjet, formée en implantologie, chirurgie buccale, facettes céramiques, blanchiment et sédation consciente au MEOPA. On prend le temps d'expliquer le diagnostic, les options et le coût avant de commencer.": "في Bahia Smile تستقبل الدكتورة ADDA Nadjet كل مريض بنفسها، وهي متكوّنة في زراعة الأسنان وجراحة الفم والقشور الخزفية والتبييض والتخدير الواعي بغاز MEOPA. نأخذ الوقت لشرح التشخيص والخيارات والتكلفة قبل البدء.", "Que vous veniez pour une douleur soudaine à 2h du matin, un contrôle de routine ou un projet d'implant ou d'aligneurs, vous êtes suivi par la même équipe, du premier rendez-vous au contrôle final.": "سواء جئت بسبب ألم مفاجئ في الثانية صباحاً، أو لفحص دوري، أو لمشروع زرع أسنان أو تقويم شفاف، يتابعك نفس الفريق من الموعد الأول إلى الفحص الأخير.", "Ses formations": "تكويناتها", "Urgence dentaire ?": "استعجال أسنان؟", "Douleur, dent cassée, abcès : appelez-nous à toute heure.": "ألم، سن مكسورة، خراج: اتصل بنا في أي ساعة.", "Appeler": "اتصل", "La villa bleue du Rond-Point El Bahia": "الفيلا الزرقاء عند دوار البهية", "Une clinique installée dans une villa d'angle, pensée pour que vous vous sentiez accueilli dès la porte : salle d'attente lumineuse, cabinets clairs et équipements récents.": "عيادة في فيلا على الزاوية، صُممت لتشعر بالترحيب منذ الباب: قاعة انتظار مضيئة، غرف علاج نظيفة ومعدات حديثة.", "Villa bleue · Porte D": "الفيلا الزرقاء · الباب D", "Facile à trouver, facile d'accès": "سهلة الإيجاد وسهلة الوصول", "La clinique occupe la villa bleue au coin, en dessous de l'hôtel, au Rond-Point El Bahia. L'entrée se fait par la Porte D.": "تقع العيادة في الفيلا الزرقاء على الزاوية، تحت الفندق، عند دوار البهية. الدخول يكون عبر الباب D.", "Adresse": "العنوان", "Villa bleue de coin, au-dessous de l'hôtel, Porte D, Rond-Point El Bahia, Oran": "الفيلا الزرقاء على الزاوية، تحت الفندق، الباب D، دوار البهية، وهران", "Horaires": "أوقات العمل", "7j/7 de 09:00 à 00:00 (dimanche dès 08:30)": "7 أيام في الأسبوع من 09:00 إلى 00:00 (الأحد ابتداءً من 08:30)", "Urgences": "الاستعجالات", "Service d'urgences dentaires H24": "خدمة استعجالات الأسنان 24/24", "Téléphone": "الهاتف", "Nos engagements": "التزاماتنا", "Hygiène, technologie, confort": "النظافة، التكنولوجيا، الراحة", "Hygiène et stérilisation": "النظافة والتعقيم", "Instruments stérilisés entre chaque patient, matériel à usage unique quand c'est possible, surfaces désinfectées après chaque soin.": "أدوات معقّمة بين كل مريض، ومعدات للاستعمال الواحد كلما أمكن، وأسطح مطهّرة بعد كل علاج.", "Imagerie numérique": "التصوير الرقمي", "Radiologie numérique sur place pour un diagnostic rapide et précis, sans vous envoyer ailleurs pour vos clichés.": "أشعة رقمية في عين المكان لتشخيص سريع ودقيق، دون إرسالك إلى مكان آخر لإجراء الصور.", "Confort du patient": "راحة المريض", "Salle d'attente calme, explications claires à chaque étape et anesthésie adaptée. Le Dr. ADDA Nadjet est formée à la sédation consciente au MEOPA pour les patients anxieux.": "قاعة انتظار هادئة، شروحات واضحة في كل مرحلة وتخدير مناسب. الدكتورة ADDA Nadjet متكوّنة في التخدير الواعي بغاز MEOPA للمرضى القلقين.", "Cabinet de soins": "غرفة العلاج", "Équipement": "التجهيزات", "Des cabinets clairs et bien équipés": "غرف علاج مضيئة ومجهزة جيداً", "Fauteuils récents, éclairage opératoire, écran au fauteuil pour vous montrer vos clichés, lampe de blanchiment et rangements stériles. Les diplômes du Dr. ADDA Nadjet sont affichés au mur du cabinet.": "كراسي حديثة، إضاءة جراحية، شاشة بجانب الكرسي لعرض صورك، جهاز التبييض ومخازن معقمة. شهادات الدكتورة ADDA Nadjet معلّقة على جدار الغرفة.", "Le Dr. ADDA Nadjet": "الدكتورة ADDA Nadjet", "Neuf formations, affichées à l'entrée du cabinet": "تسعة تكوينات معروضة عند مدخل العيادة", "Attestation": "شهادة حضور", "La sédation consciente au MEOPA": "التخدير الواعي بغاز MEOPA", "Prise d'empreinte en implantologie": "أخذ الطبعة في زراعة الأسنان", "Certificat": "شهادة", "Blanchiment dentaire et Uveneer": "تبييض الأسنان وUveneer", "Facettes en céramique": "القشور الخزفية", "Chirurgie buccale": "جراحة الفم", "Formation": "تكوين", "Élongation coronaire": "إطالة التاج السني", "Certificat de spécialisation": "شهادة تخصص", "Esthétique sans chirurgie, niveau 2": "التجميل دون جراحة، المستوى 2", "Implantologie orale": "زراعة الأسنان الفموية", "Une salle d'attente lumineuse": "قاعة انتظار مضيئة", "Dès l'entrée, notre équipe vous accueille au comptoir, ouvre votre dossier et vous oriente. Les informations sur nos soins, de l'orthodontie à la radiologie, sont affichées pour que vous sachiez ce que nous proposons.": "منذ الدخول يستقبلك فريقنا عند الاستقبال، يفتح ملفك ويرشدك. معلومات عن خدماتنا، من تقويم الأسنان إلى الأشعة، معروضة لتعرف ما نقدمه.", "Voir la galerie": "شاهد المعرض", "Accueil & salle d'attente": "الاستقبال وقاعة الانتظار", "Six spécialités, une seule équipe": "ست تخصصات، فريق واحد", "Du soulagement immédiat d'une douleur à la transformation complète d'un sourire, voici ce que nous réalisons à la clinique.": "من تسكين الألم الفوري إلى التحويل الكامل للابتسامة، هذا ما ننجزه في العيادة.", "Soulagement rapide de la douleur": "تسكين سريع للألم", "Traitement des abcès et infections": "علاج الخراجات والالتهابات", "Dents cassées, fracturées ou expulsées": "الأسنان المكسورة أو المتشققة أو المقلوعة", "Saignements et complications après soin": "النزيف والمضاعفات بعد العلاج", "Demander un rendez-vous": "اطلب موعداً", "Implant unitaire et bridge sur implants": "زرعة سنية مفردة وجسر على زرعات", "Extractions, y compris dents de sagesse": "قلع الأسنان، بما فيها ضرس العقل", "Greffe osseuse et préparation implantaire": "ترقيع العظم والتحضير للزرع", "Bilan radiologique avant intervention": "فحص بالأشعة قبل التدخل", "Multi-attaches classiques ou esthétiques": "تقويم معدني أو تجميلي", "Aligneurs invisibles (Smile)": "تقويم شفاف غير مرئي (Smile)", "Traitements adultes et adolescents": "علاجات للبالغين والمراهقين", "Contention après traitement": "مثبّت بعد العلاج", "Blanchiment professionnel au fauteuil": "تبييض احترافي على الكرسي", "Facettes dentaires": "قشور الأسنان", "Composites esthétiques": "حشوات تجميلية (كومبوزيت)", "Détartrage et polissage": "تنظيف الجير والتلميع", "Couronnes céramiques et zircone": "تيجان خزفية وزركونيا", "Bridges fixes": "جسور ثابتة", "Prothèses amovibles partielles et complètes": "أطقم متحركة جزئية وكاملة", "Réparation et ajustement de prothèses": "إصلاح التركيبات وتعديلها", "Radiographies numériques": "أشعة رقمية", "Bilans avant implant ou orthodontie": "فحوصات قبل الزرع أو التقويم", "Résultats immédiats au fauteuil": "نتائج فورية على الكرسي", "Suivi de l'évolution des traitements": "متابعة تطور العلاج", "Prothèse Partial Flex": "تركيبة Partial Flex", "Prothèses amovibles": "التركيبات المتحركة", "Des prothèses partielles flexibles, sans crochets métalliques": "تركيبات جزئية مرنة، دون خطافات معدنية", "Nous posons des prothèses partielles flexibles Partial Flex : plus légères et plus discrètes qu'un appareil classique, elles épousent la gencive. Chaque prothèse est remise avec son certificat de garantie numéroté.": "نركّب أطقماً جزئية مرنة من نوع Partial Flex: أخف وأكثر خفاءً من الجهاز التقليدي، وتلتصق باللثة بانسيابية. تُسلَّم كل تركيبة مع شهادة ضمان مرقّمة.", "Vous ne savez pas quel soin il vous faut ?": "لا تعرف أي علاج تحتاج؟", "Envoyez-nous un message en décrivant votre besoin. On vous répond et on vous propose un rendez-vous de consultation.": "أرسل لنا رسالة تصف فيها حاجتك. نرد عليك ونقترح عليك موعد استشارة.", "Choisir ma dent en 3D": "اختر سني بالـ 3D", "Urgences dentaires H24": "استعجالات الأسنان 24/24", "Une douleur ne prévient pas. Nous répondons à toute heure.": "الألم لا ينذر مسبقاً. ونحن نرد في أي ساعة.", "Appeler maintenant": "اتصل الآن", "Urgence sur WhatsApp": "استعجال عبر واتساب", "Copier le numéro": "انسخ الرقم", "Notre protocole": "بروتوكولنا", "Comment se passe une urgence": "كيف تتم حالة الاستعجال", "Contactez-nous": "اتصل بنا", "Appelez ou écrivez sur WhatsApp au 0550 55 50 99. Décrivez la douleur, depuis quand, et envoyez une photo si vous le pouvez.": "اتصل أو راسلنا عبر واتساب على 0550 55 50 99. صف الألم ومنذ متى، وأرسل صورة إن أمكن.", "On vous oriente": "نوجّهك", "Nous évaluons l'urgence, vous donnons les premiers gestes à faire et vous indiquons quand venir.": "نقيّم درجة الاستعجال، ونخبرك بالإسعافات الأولية ونحدد لك متى تأتي.", "Prise en charge": "التكفل بك", "À votre arrivée, examen et radio si nécessaire, puis soin pour soulager la douleur et traiter la cause.": "عند وصولك: فحص وأشعة عند الحاجة، ثم علاج لتسكين الألم ومعالجة السبب.", "Premiers gestes": "الإسعافات الأولية", "En attendant votre rendez-vous": "في انتظار موعدك", "DENT": "السن", "Dent cassée ou expulsée": "سن مكسورة أو مقلوعة", "Récupérez la dent en la tenant par la couronne, jamais par la racine.": "التقط السن من التاج وليس من الجذر أبداً.", "Rincez-la brièvement sans frotter, conservez-la dans du lait ou dans votre salive.": "اشطفها بسرعة دون فرك، واحفظها في الحليب أو في لعابك.", "Venez immédiatement : les premières minutes comptent pour la sauver.": "تعال فوراً: الدقائق الأولى حاسمة لإنقاذها.", "DOULEUR": "الألم", "Rage de dents": "ألم الأسنان", "Rincez à l'eau tiède et retirez délicatement les débris avec du fil dentaire.": "اشطف بماء فاتر وأزل بلطف بقايا الطعام بخيط الأسنان.", "Ne posez jamais d'aspirine directement sur la gencive.": "لا تضع الأسبرين مباشرة على اللثة أبداً.", "Contactez-nous, surtout si la douleur vous réveille la nuit.": "اتصل بنا، خصوصاً إذا كان الألم يوقظك ليلاً.", "GONFLEMENT": "التورم", "Abcès ou joue enflée": "خراج أو خد متورم", "Appliquez du froid à l'extérieur de la joue, 15 minutes à la fois.": "ضع كمادات باردة على الخد من الخارج، 15 دقيقة في كل مرة.", "N'appliquez pas de chaleur.": "لا تستعمل الحرارة.", "Fièvre ou gêne pour avaler : appelez-nous sans attendre.": "حمى أو صعوبة في البلع: اتصل بنا دون انتظار.", "SAIGNEMENT": "النزيف", "Saignement après un soin": "نزيف بعد العلاج", "Mordez sur une compresse propre pendant 20 à 30 minutes.": "عضّ على شاش نظيف لمدة 20 إلى 30 دقيقة.", "Évitez de cracher, de rincer fort et de fumer.": "تجنّب البصق والمضمضة بقوة والتدخين.", "Si le saignement continue, appelez-nous.": "إذا استمر النزيف، اتصل بنا.", "Ces conseils ne remplacent pas un examen. En cas de traumatisme important du visage, de difficulté à respirer ou d'hémorragie, rendez-vous aux urgences hospitalières.": "هذه النصائح لا تغني عن الفحص. في حالة رض كبير في الوجه أو صعوبة في التنفس أو نزيف حاد، توجّه إلى مستعجلات المستشفى.", "Visitez la clinique avant votre rendez-vous": "زر العيادة قبل موعدك", "Nos cabinets, l'espace d'attente et la façade.": "غرف العلاج، فضاء الانتظار والواجهة.", "Véranda": "الشرفة الزجاجية", "Façade": "الواجهة", "Cabinet": "غرفة العلاج", "Plus de photos sur Instagram": "المزيد من الصور على إنستغرام", "Vidéos sur TikTok": "فيديوهات على تيك توك", "Contact & réservation directe": "اتصال وحجز مباشر", "Un message suffit pour prendre rendez-vous": "رسالة واحدة تكفي لحجز موعد", "Pas de formulaire. Choisissez le canal que vous préférez, on vous répond directement.": "بدون استمارة. اختر القناة التي تفضلها وسنرد عليك مباشرة.", "Le plus rapide pour réserver. Indiquez le soin souhaité et vos disponibilités.": "الأسرع للحجز. حدد العلاج المطلوب وأوقات تواجدك.", "Ouvrir la discussion": "افتح المحادثة", "Envoyez-nous un message direct et découvrez nos cas et nos actualités.": "أرسل لنا رسالة مباشرة واكتشف حالاتنا وأخبارنا.", "Envoyer un message": "أرسل رسالة", "Téléphone & urgences": "الهاتف والاستعجالات", "Joignable pour les urgences dentaires H24, 7 jours sur 7.": "متاحون لاستعجالات الأسنان على مدار الساعة، 7 أيام في الأسبوع.", "Copier": "نسخ", "Rond-Point El Bahia": "دوار البهية", "Nous trouver": "كيف تجدنا", "Villa bleue de coin, au-dessous de l'hôtel, Porte D, Rond-Point El Bahia, Oran, Algérie.": "الفيلا الزرقاء على الزاوية، تحت الفندق، الباب D، دوار البهية، وهران، الجزائر.", "Ouvrir dans Google Maps": "افتح في خرائط Google", "Ouvert 7 jours sur 7": "مفتوح 7 أيام في الأسبوع", "Dimanche": "الأحد", "Lundi": "الاثنين", "Mardi": "الثلاثاء", "Mercredi": "الأربعاء", "Jeudi": "الخميس", "Vendredi": "الجمعة", "Samedi": "السبت", "En dehors de ces horaires, le service d'urgences dentaires reste joignable H24 au 0550 55 50 99.": "خارج هذه الأوقات، تبقى خدمة استعجالات الأسنان متاحة 24/24 على 0550 55 50 99.", "Clinique dentaire du Dr. ADDA Nadjet": "عيادة الدكتورة ADDA Nadjet لطب الأسنان", "Dentiste H24 à Oran. Villa bleue, Porte D, Rond-Point El Bahia.": "طبيب أسنان 24/24 في وهران. الفيلا الزرقاء، الباب D، دوار البهية.", "Pages": "الصفحات", "7j/7 · 09:00 – 00:00": "7/7 · 09:00 – 00:00", "Dimanche dès 08:30": "الأحد ابتداءً من 08:30", "Bahia Smile — Clinique Dentaire du Dr. ADDA": "Bahia Smile — عيادة الدكتورة ADDA لطب الأسنان", "Rond-Point El Bahia, Oran, Algérie": "دوار البهية، وهران، الجزائر", "Dr. ADDA Nadjet": "الدكتورة ADDA Nadjet", "Bahia Smile — accueil": "Bahia Smile — الرئيسية", "Navigation principale": "التنقل الرئيسي", "Ouvrir le menu": "فتح القائمة", "Défiler vers le bas": "مرّر للأسفل", "Modèle 3D interactif : choisissez votre dent et préparez votre demande de rendez-vous": "نموذج ثلاثي الأبعاد تفاعلي: اختر سنك وحضّر طلب موعدك", "Consultation au fauteuil au Bahia Smile": "استشارة على الكرسي في Bahia Smile", "Façade bleue de la clinique au Rond-Point El Bahia": "الواجهة الزرقاء للعيادة عند دوار البهية", "Cabinet de soins avec fauteuil bleu et diplômes au mur": "غرفة علاج بكرسي أزرق وشهادات على الجدار", "Salle d'attente et comptoir d'accueil": "قاعة الانتظار ومكتب الاستقبال", "Prothèse partielle flexible Partial Flex avec son certificat de garantie": "تركيبة جزئية مرنة Partial Flex مع شهادة الضمان", "Cabinet de soins · fauteuil et diplômes du Dr. ADDA Nadjet": "غرفة علاج · الكرسي وشهادات الدكتورة ADDA Nadjet", "Cabinet de soins au fauteuil bleu": "غرفة علاج بكرسي أزرق", "Consultation au fauteuil": "استشارة على الكرسي", "Véranda d'entrée": "شرفة المدخل الزجاجية", "Espace d'attente vitré": "فضاء انتظار زجاجي", "Prothèse partielle flexible Partial Flex": "تركيبة جزئية مرنة Partial Flex", "Façade · villa bleue, Rond-Point El Bahia": "الواجهة · الفيلا الزرقاء، دوار البهية", "Façade de la clinique": "واجهة العيادة", "Salle d'attente": "قاعة الانتظار", "Second cabinet de soins": "غرفة علاج ثانية", "Cabinet de soins lumineux": "غرفة علاج مضيئة", "Photo agrandie": "صورة مكبّرة", "Fermer": "إغلاق", "Portrait de la Dr. ADDA Nadjet": "صورة الدكتورة ADDA Nadjet", "Ouvert maintenant · jusqu'à minuit · Urgences H24": "مفتوح الآن · حتى منتصف الليل · استعجالات 24/24", "Cabinet fermé · Urgences dentaires H24 joignables": "العيادة مغلقة · استعجالات الأسنان متاحة 24/24", "Copié": "تم النسخ", "Bahia Smile — Dentiste H24 Oran": "Bahia Smile — طبيب أسنان 24/24 في وهران", "La Clinique — Bahia Smile": "العيادة — Bahia Smile", "Nos Soins — Bahia Smile": "خدماتنا — Bahia Smile", "Urgences H24 — Bahia Smile": "الاستعجالات 24/24 — Bahia Smile", "Galerie — Bahia Smile": "المعرض — Bahia Smile", "Contact — Bahia Smile": "اتصل بنا — Bahia Smile", "Bonjour, je souhaite prendre rendez-vous.": "السلام عليكم، أرغب في حجز موعد.", "Bonjour, j'ai une urgence dentaire.": "السلام عليكم، لدي حالة استعجال أسنان.", "Bonjour, je souhaite un rendez-vous pour une prothèse.": "السلام عليكم، أرغب في موعد من أجل تركيبة أسنان.", "Bonjour, je souhaite un rendez-vous pour : ": "السلام عليكم، أرغب في موعد من أجل : ", "Arcade complète — avant traitement": "قوس كامل — قبل العلاج", "Arcade complète — après traitement": "قوس كامل — بعد العلاج", "Sourire — avant traitement": "الابتسامة — قبل العلاج", "Sourire — après traitement": "الابتسامة — بعد العلاج", "Vue frontale — avant traitement": "منظر أمامي — قبل العلاج", "Vue frontale — après traitement": "منظر أمامي — بعد العلاج", "Secteur antérieur — avant traitement": "المنطقة الأمامية — قبل العلاج", "Secteur antérieur — après traitement": "المنطقة الأمامية — بعد العلاج", "Blanchiment dentaire — avant traitement": "تبييض الأسنان — قبل العلاج", "Blanchiment dentaire — après traitement": "تبييض الأسنان — بعد العلاج"};
+  let lang='fr';
+  try{lang=localStorage.getItem('bs-lang')==='ar'?'ar':'fr'}catch(e){}
+  const norm=t=>t.replace(/\s+/g,' ').trim();
+  const t=fr=>lang==='ar'&&AR[fr]?AR[fr]:fr;
+  /* ---------- Services data ---------- */
+  const SERVICES=[
+    {id:'urgences',icon:'i-siren',urgent:true,title:'Urgences Dentaires H24',short:'Rage de dents, abcès, dent cassée ou expulsée : prise en charge à toute heure, 7 jours sur 7.',items:['Soulagement rapide de la douleur','Traitement des abcès et infections','Dents cassées, fracturées ou expulsées','Saignements et complications après soin']},
+    {id:'implant',icon:'i-implant',title:'Implantologie & Chirurgie',short:'Remplacez une ou plusieurs dents manquantes par des implants fixes, solides et naturels.',items:['Implant unitaire et bridge sur implants','Extractions, y compris dents de sagesse','Greffe osseuse et préparation implantaire','Bilan radiologique avant intervention']},
+    {id:'ortho',icon:'i-ortho',title:'Orthodontie',short:'Alignez vos dents avec des bagues multi-attaches ou des aligneurs invisibles Smile.',items:['Multi-attaches classiques ou esthétiques','Aligneurs invisibles (Smile)','Traitements adultes et adolescents','Contention après traitement']},
+    {id:'esthetique',icon:'i-spark',title:'Esthétique & Blanchiment Pro',short:'Un sourire plus clair et plus harmonieux grâce au blanchiment professionnel et aux facettes.',items:['Blanchiment professionnel au fauteuil','Facettes dentaires','Composites esthétiques','Détartrage et polissage']},
+    {id:'protheses',icon:'i-crown',title:'Prothèses Fixes & Amovibles',short:'Couronnes, bridges et appareils amovibles pour retrouver confort de mastication et sourire.',items:['Couronnes céramiques et zircone','Bridges fixes','Prothèses amovibles partielles et complètes','Réparation et ajustement de prothèses']},
+    {id:'radio',icon:'i-xray',title:'Radiologie & Imagerie Numérique',short:'Diagnostic précis sur place grâce à la radiologie numérique, moins irradiante.',items:['Radiographies numériques','Bilans avant implant ou orthodontie','Résultats immédiats au fauteuil','Suivi de l\'évolution des traitements']}
+  ];
+  const card=(s,full)=>`<article class="svc reveal${s.urgent?' urgent':''}" id="soin-${s.id}">
+    <span class="ico"><svg><use href="#${s.icon}"/></svg></span>
+    <h3>${s.title}</h3><p>${s.short}</p>
+    ${full?`<ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <a class="link-arrow" href="https://wa.me/213550555099?text=${encodeURIComponent('Bonjour, je souhaite un rendez-vous pour : '+s.title)}" target="_blank" rel="noopener" style="margin-top:auto;padding-top:8px">Demander un rendez-vous <svg width="18" height="18"><use href="#i-arrow"/></svg></a>`
+    :`<a class="link-arrow" href="${s.urgent?'#urgences':'#services'}" style="margin-top:auto">${s.urgent?'Protocole d\'urgence':'En savoir plus'} <svg width="18" height="18"><use href="#i-arrow"/></svg></a>`}
+  </article>`;
+  document.querySelectorAll('[data-services]').forEach(el=>{el.innerHTML=SERVICES.map(s=>card(s,el.dataset.services==='full')).join('')});
+
+  /* ---------- Cas cliniques : 5 cas avant / après, à ouvrir un par un ---------- */
+  const CASES=[
+    {k:'arcade',title:'Arcade complète',desc:'Réhabilitation globale'},
+    {k:'smile',title:'Sourire',desc:'Harmonie et luminosité'},
+    {k:'restoration',title:'Vue frontale',desc:'Restaurations antérieures'},
+    {k:'prosthetic',title:'Secteur antérieur',desc:'Réhabilitation prothétique'},
+    {k:'whitening',title:'Blanchiment dentaire',desc:'Éclaircissement du sourire'}
+  ];
+  const casesHTML=CASES.map((c,i)=>`<details class="case-item"><summary><span class="num">${String(i+1).padStart(2,'0')}</span><span class="ttl"><b>${c.title}</b><small>${c.desc}</small></span><span class="plus" aria-hidden="true"></span></summary>
+    <div class="pair">
+      <figure><img src="media/case-${c.k}-before.webp" alt="${c.title} — avant traitement" loading="lazy"><span>Avant</span></figure>
+      <figure class="after"><img src="media/case-${c.k}-after.webp" alt="${c.title} — après traitement" loading="lazy"><span>Après</span></figure>
+    </div></details>`).join('');
+  document.querySelectorAll('[data-cases]').forEach(el=>el.innerHTML=casesHTML);
+
+  /* ---------- Router ---------- */
+  const pages=[...document.querySelectorAll('[data-page]')];
+  const links=[...document.querySelectorAll('[data-route]')];
+  const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+  const video=document.getElementById('heroVideo');
+  let currentId='accueil';
+  const titles={accueil:'Bahia Smile — Dentiste H24 Oran',clinique:'La Clinique — Bahia Smile',services:'Nos Soins — Bahia Smile',urgences:'Urgences H24 — Bahia Smile',galerie:'Galerie — Bahia Smile',contact:'Contact — Bahia Smile'};
+  function setCurrent(id){
+    links.forEach(a=>{if(a.dataset.route===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    currentId=id;try{document.title=t(titles[id])}catch(e){}
+    if(video){ if(id==='accueil'){video.play&&video.play().catch(()=>{})} else {video.pause&&video.pause()} }
+  }
+  function route(first){
+    let id=(location.hash||'#accueil').slice(1);
+    const el=pages.find(p=>p.dataset.page===id)||pages[0];
+    const behavior=first===true?'auto':'smooth';
+    if(el===pages[0]) window.scrollTo({top:0,behavior}); else el.scrollIntoView({behavior,block:'start'});
+    nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+  }
+  const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCurrent(e.target.dataset.page)})},{rootMargin:'-45% 0px -50% 0px'});
+  pages.forEach(p=>spy.observe(p));
+  window.addEventListener('hashchange',route);
+  menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o))});
+
+  /* ---------- Live open status (Africa/Algiers) ---------- */
+  function algiersNow(){
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const g=t=>parts.find(p=>p.type===t).value;
+    const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
+    return {day,mins:parseInt(g('hour'))*60+parseInt(g('minute'))};
+  }
+  function updateStatus(){
+    let n;try{n=algiersNow()}catch(e){return}
+    const opens=n.day===0?510:540;
+    const open=n.mins>=opens;
+    document.querySelectorAll('[data-status-text]').forEach(el=>el.textContent=t(open?'Ouvert maintenant · jusqu\'à minuit · Urgences H24':'Cabinet fermé · Urgences dentaires H24 joignables'));
+    document.querySelectorAll('[data-status-dot]').forEach(el=>el.classList.toggle('closed',!open));
+    document.querySelectorAll('#hours tr').forEach(tr=>tr.classList.toggle('today',+tr.dataset.day===n.day));
+  }
+  updateStatus();setInterval(updateStatus,60000);
+
+  /* ---------- Copy buttons ---------- */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-copy]');if(!b)return;
+    const txt=b.dataset.copy,orig=b.textContent;
+    const done=()=>{b.textContent=t('Copié');setTimeout(()=>b.textContent=orig,1600)};
+    try{navigator.clipboard.writeText(txt).then(done,()=>{fallback(txt);done()})}catch(err){fallback(txt);done()}
+  });
+  function fallback(t){const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
+
+  /* ---------- Lightbox ---------- */
+  const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  let lastFocus=null;
+  document.getElementById('gallery').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const img=b.querySelector('img');lastFocus=b;
+    lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=b.dataset.cap;lb.hidden=false;document.getElementById('lbClose').focus();
+  });
+  const close=()=>{lb.hidden=true;lastFocus&&lastFocus.focus()};
+  document.getElementById('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
+
+  /* ---------- Video: hide poster image once frames play ---------- */
+  if(video){
+    const poster=document.querySelector('.hero-poster');
+    video.addEventListener('playing',()=>{poster.style.opacity='0'});
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){video.removeAttribute('autoplay');video.pause()}
+  }
+  const sc=document.getElementById('scrollCue');if(sc)sc.addEventListener('click',()=>window.scrollTo({top:document.querySelector('.hero').offsetHeight,behavior:'smooth'}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  /* ---------- Explorateur 3D : hauteur auto de l'iframe + lien de scroll ---------- */
+  const f3d=document.getElementById('demo3d');
+  let f3dAlive=false;
+  if(f3d){
+    const fb=document.getElementById('demo3dFallback');
+    f3d.addEventListener('load',()=>setTimeout(()=>{ if(!f3dAlive){ f3d.hidden=true; fb.hidden=false; } },5000));
+  }
+  if(f3d) window.addEventListener('message',e=>{
+    if(e.source!==f3d.contentWindow) return; f3dAlive=true;
+    if(!e.data||e.data.type!=='bs3d-height')return;
+    const h=Number(e.data.h); if(h>200&&h<3000) f3d.style.height=h+'px';
+  });
+  document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',e=>{
+    e.preventDefault(); const t=document.getElementById(b.dataset.scroll); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+
+  /* ---------- Langue : FR (origine) <-> AR. Le nom « Bahia Smile » reste en lettres latines. ---------- */
+  const textNodes=[];
+  (function collect(){
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){
+      const p=n.parentElement;if(!p||p.closest('script,style,svg,[data-status-text],.lb-close'))continue;
+      const k=norm(n.nodeValue);if(k&&AR[k])textNodes.push({n,k,pre:n.nodeValue.match(/^\s*/)[0],post:n.nodeValue.match(/\s*$/)[0],orig:n.nodeValue});
+    }
+  })();
+  const ATTRS=['alt','aria-label','title','data-cap'];
+  const attrNodes=[];
+  document.querySelectorAll('[alt],[aria-label],[title],[data-cap]').forEach(el=>ATTRS.forEach(a=>{const v=el.getAttribute(a);if(v&&AR[norm(v)])attrNodes.push({el,a,orig:v})}));
+  const waLinks=[...document.querySelectorAll('a[href*="wa.me"][href*="text="]')].map(a=>({a,orig:a.getAttribute('href')}));
+  function applyLang(){
+    const ar=lang==='ar';
+    document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';
+    textNodes.forEach(o=>{o.n.nodeValue=ar?o.pre+AR[o.k]+o.post:o.orig});
+    attrNodes.forEach(o=>o.el.setAttribute(o.a,ar?AR[norm(o.orig)]:o.orig));
+    waLinks.forEach(o=>{
+      if(!ar){o.a.setAttribute('href',o.orig);return}
+      const [base,q]=o.orig.split('?text=');let msg=decodeURIComponent(q||'');
+      const pre='Bonjour, je souhaite un rendez-vous pour : ';
+      let out=AR[msg]||(msg.startsWith(pre)?AR[pre]+(AR[msg.slice(pre.length)]||msg.slice(pre.length)):msg);
+      o.a.setAttribute('href',base+'?text='+encodeURIComponent(out));
+    });
+    const lb=document.getElementById('langBtn');if(lb)lb.textContent=ar?'FR':'AR';
+    try{document.title=t(titles[currentId]||titles.accueil)}catch(e){}
+    try{updateStatus()}catch(e){}
+  }
+  document.getElementById('langBtn').addEventListener('click',()=>{
+    lang=lang==='ar'?'fr':'ar';try{localStorage.setItem('bs-lang',lang)}catch(e){}
+    applyLang();
+  });
+  applyLang();
+  route(true);
+})();
+</script>
+
+</body>
+</html>
