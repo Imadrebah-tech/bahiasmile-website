@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{background:var(--navy-950);color:var(--white);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--navy-950);color:var(--white);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3{font-family:var(--f-display);line-height:1.12;text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.01em}
 p{margin:0}
 a{color:inherit}
@@ -37,6 +37,8 @@ img{display:block;max-width:100%}
 .muted{color:var(--mist)}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
+/* Annonce */
+.announce{background:var(--gold);color:var(--gold-ink);text-align:center;padding:10px var(--gutter-r) 10px var(--gutter-l);font-weight:600;font-size:.92rem}
 /* Header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy-950)}
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(5,13,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -416,6 +418,7 @@ html[dir="rtl"] .brand-name,html[dir="rtl"] .brand-name small{direction:ltr;text
   </defs>
 </svg>
 
+<div class="announce" id="announce" hidden></div>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#accueil" aria-label="Bahia Smile — accueil">
@@ -845,6 +848,39 @@ document.documentElement.classList.add('js');
     .then(rows=>{if(Array.isArray(rows)&&rows.length){CASES=rows;renderCases()}})
     .catch(()=>{});
 
+  /* ---------- Galerie, textes, images et annonce : chargés depuis Supabase ---------- */
+  const FRT={};let ANN={fr:'',ar:''};
+  let GAL=[
+    {src:'media/cabinet-bleu.webp',caption:'Cabinet de soins',caption_ar:'غرفة العلاج',detail:'Cabinet de soins · fauteuil et diplômes du Dr. ADDA Nadjet'},
+    {src:'media/consultation.webp',caption:'En consultation',caption_ar:'أثناء الاستشارة'},
+    {src:'media/salle-veranda.webp',caption:'Véranda',caption_ar:'الشرفة الزجاجية',detail:'Véranda d\'entrée'},
+    {src:'media/flex.webp',caption:'Partial Flex',caption_ar:'Partial Flex',detail:'Prothèse partielle flexible Partial Flex'},
+    {src:'media/facade.webp',caption:'Façade',caption_ar:'الواجهة',detail:'Façade · villa bleue, Rond-Point El Bahia'},
+    {src:'media/accueil.webp',caption:'Accueil',caption_ar:'الاستقبال',detail:'Salle d\'attente et comptoir d\'accueil'},
+    {src:'media/cabinet.webp',caption:'Cabinet',caption_ar:'غرفة العلاج',detail:'Second cabinet de soins'}
+  ];
+  const LAY=['g-a','g-b','g-c','g-d','g-e','g-f','g-g'];
+  function renderGallery(){
+    const el=document.getElementById('gallery');if(!el)return;
+    el.innerHTML=GAL.map((g,i)=>{const cap=lang==='ar'?(g.caption_ar||g.caption):g.caption;const big=lang==='ar'?cap:(g.detail||g.caption);
+      return `<button class="${LAY[i%LAY.length]}" data-cap="${esc(big)}"><img src="${esc(g.src)}" alt="${esc(cap)}" loading="lazy"><span>${esc(cap)}</span></button>`}).join('');
+  }
+  function renderAnnounce(){
+    const el=document.getElementById('announce');if(!el)return;
+    const v=lang==='ar'?(ANN.ar||ANN.fr):ANN.fr;
+    el.textContent=v||'';el.hidden=!v;
+  }
+  renderGallery();
+  const rest=(tb,q)=>fetch(SB_URL+'/rest/v1/'+tb+'?'+q,{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  rest('site_gallery','select=src,caption,caption_ar,detail&published=eq.true&order=position.asc,created_at.asc').then(rows=>{if(Array.isArray(rows)&&rows.length){GAL=rows;renderGallery()}});
+  Promise.all([rest('site_texts','select=orig,fr,ar'),rest('site_images','select=orig,url'),rest('site_settings','select=key,value')]).then(([tx,im,st])=>{
+    (tx||[]).forEach(r=>{if(r.ar)AR[r.orig]=r.ar;if(r.fr)FRT[r.orig]=r.fr});
+    const imap={};(im||[]).forEach(r=>{imap[r.orig]=r.url});
+    document.querySelectorAll('img').forEach(i=>{const u=imap[i.getAttribute('src')];if(u)i.src=u});
+    (st||[]).forEach(r=>{if(r.key==='announcement')ANN.fr=r.value||'';if(r.key==='announcement_ar')ANN.ar=r.value||''});
+    applyLang();
+  });
+
   /* ---------- Router ---------- */
   const pages=[...document.querySelectorAll('[data-page]')];
   const links=[...document.querySelectorAll('[data-route]')];
@@ -937,20 +973,20 @@ document.documentElement.classList.add('js');
   (function collect(){
     const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
     while(n=w.nextNode()){
-      const p=n.parentElement;if(!p||p.closest('script,style,svg,[data-status-text],.lb-close,[data-cases]'))continue;
+      const p=n.parentElement;if(!p||p.closest('script,style,svg,[data-status-text],.lb-close,[data-cases],#gallery'))continue;
       const k=norm(n.nodeValue);if(k&&AR[k])textNodes.push({n,k,pre:n.nodeValue.match(/^\s*/)[0],post:n.nodeValue.match(/\s*$/)[0],orig:n.nodeValue});
     }
   })();
   const ATTRS=['alt','aria-label','title','data-cap'];
   const attrNodes=[];
-  document.querySelectorAll('[alt],[aria-label],[title],[data-cap]').forEach(el=>{if(el.closest('[data-cases]'))return;ATTRS.forEach(a=>{const v=el.getAttribute(a);if(v&&AR[norm(v)])attrNodes.push({el,a,orig:v})})});
+  document.querySelectorAll('[alt],[aria-label],[title],[data-cap]').forEach(el=>{if(el.closest('[data-cases],#gallery'))return;ATTRS.forEach(a=>{const v=el.getAttribute(a);if(v&&AR[norm(v)])attrNodes.push({el,a,orig:v})})});
   const waLinks=[...document.querySelectorAll('a[href*="wa.me"][href*="text="]')].map(a=>({a,orig:a.getAttribute('href')}));
   function applyLang(){
     const ar=lang==='ar';
-    renderCases();
+    renderCases();renderGallery();renderAnnounce();
     document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';
-    textNodes.forEach(o=>{o.n.nodeValue=ar?o.pre+AR[o.k]+o.post:o.orig});
-    attrNodes.forEach(o=>o.el.setAttribute(o.a,ar?AR[norm(o.orig)]:o.orig));
+    textNodes.forEach(o=>{o.n.nodeValue=ar?o.pre+AR[o.k]+o.post:(FRT[o.k]?o.pre+FRT[o.k]+o.post:o.orig)});
+    attrNodes.forEach(o=>o.el.setAttribute(o.a,ar?AR[norm(o.orig)]:(FRT[norm(o.orig)]||o.orig)));
     waLinks.forEach(o=>{
       if(!ar){o.a.setAttribute('href',o.orig);return}
       const [base,q]=o.orig.split('?text=');let msg=decodeURIComponent(q||'');

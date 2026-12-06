@@ -10,13 +10,17 @@
 :root{--navy:#0d2148;--bg:#f7fafd;--card:#fff;--line:#d9e3f1;--mist:#5b6d8f;--gold:#d8b46a;--gold-ink:#1a1305;--red:#c0392b;--ok:#1e8e5a;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 80px}
 h1{font-size:1.5rem;margin:0}h2{font-size:1.15rem;margin:0 0 14px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .top small{color:var(--mist)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.tabs button{white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+.hint{color:var(--mist);font-size:.9rem;margin:0 0 10px}
 label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
-input[type=text],input[type=email],input[type=password],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--navy)}
+input[type=text],input[type=email],input[type=password],input[type=search],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--navy)}
 textarea{min-height:70px;resize:vertical}
 input[type=file]{width:100%;font:inherit}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -24,7 +28,7 @@ input[type=file]{width:100%;font:inherit}
 .prev{margin-top:8px;aspect-ratio:4/3;border:1px dashed var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--mist);font-size:.85rem;background:#f0f5fb}
 .prev img{width:100%;height:100%;object-fit:cover}
 button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 18px;font-weight:600}
-button:disabled{opacity:.55;cursor:wait}
+button:disabled{opacity:.5;cursor:default}
 .primary{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .danger{color:var(--red);border-color:#efc4be}
 .sm{padding:6px 12px;font-size:.85rem}
@@ -32,22 +36,27 @@ button:disabled{opacity:.55;cursor:wait}
 details.opt{margin-top:12px}details.opt summary{cursor:pointer;color:var(--mist);font-size:.9rem}
 .msg{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:.92rem}
 .msg.err{background:#fdecea;color:var(--red)}.msg.ok{background:#e6f6ee;color:var(--ok)}
-.case{display:grid;grid-template-columns:96px 96px 1fr;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.case:first-child{border-top:0}
-.case img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.case .info b{display:block}.case .info small{color:var(--mist)}
-.case .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.item{display:grid;grid-template-columns:96px 96px 1fr;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.item.one{grid-template-columns:96px 1fr}
+.item:first-child{border-top:0}
+.item img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.item .info b{display:block}.item .info small{color:var(--mist)}
+.item .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:#fff3d6;color:#7a5a0a;margin-left:6px}
+.txt{border-top:1px solid var(--line);padding:12px 0}
+.txt:first-child{border-top:0}
+.txt .fr{font-weight:600}.txt .ar{color:var(--mist);direction:rtl;text-align:right;font-size:.95rem}
+.hist{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.hist:first-child{border-top:0}.hist small{color:var(--mist);display:block}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- Connexion -->
   <section id="login" class="card hidden" style="max-width:420px;margin:60px auto">
     <h1>Bahia Smile</h1>
-    <p style="color:var(--mist);margin:4px 0 8px">Espace administration</p>
+    <p class="hint">Espace administration</p>
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="username">
     <label for="pwd">Mot de passe</label>
@@ -56,60 +65,112 @@ details.opt{margin-top:12px}details.opt summary{cursor:pointer;color:var(--mist)
     <div id="loginMsg"></div>
   </section>
 
-  <!-- Application -->
   <div id="app" class="hidden">
     <div class="top">
-      <div><h1>Cas cliniques</h1><small id="who"></small></div>
-      <div class="row" style="margin:0"><a href="index.html#resultats"><button type="button" class="sm">Voir le site</button></a><button id="btnOut" class="sm">Déconnexion</button></div>
+      <div><h1>Administration du site</h1><small id="who"></small></div>
+      <div class="row" style="margin:0"><a href="index.html"><button type="button" class="sm">Voir le site</button></a><button id="btnOut" class="sm">Déconnexion</button></div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+
+    <!-- CAS CLINIQUES -->
+    <div id="tab-cases" class="tab">
+      <section class="card">
+        <h2 id="cTitle">Ajouter un cas</h2>
+        <label for="title">Titre *</label><input id="title" type="text" placeholder="Ex. Blanchiment dentaire">
+        <label for="desc">Description courte</label><input id="desc" type="text" placeholder="Ex. Éclaircissement du sourire">
+        <details class="opt"><summary>Version arabe (optionnel)</summary>
+          <label for="titleAr">العنوان</label><input id="titleAr" type="text" dir="rtl">
+          <label for="descAr">الوصف</label><input id="descAr" type="text" dir="rtl">
+        </details>
+        <div class="grid2">
+          <div><label for="fBefore">Photo AVANT *</label><input id="fBefore" type="file" accept="image/*"><div class="prev" id="pBefore">Aucune photo</div></div>
+          <div><label for="fAfter">Photo APRÈS *</label><input id="fAfter" type="file" accept="image/*"><div class="prev" id="pAfter">Aucune photo</div></div>
+        </div>
+        <div class="row"><button id="cSave" class="primary">Publier le cas</button><button id="cCancel" class="hidden">Annuler la modification</button></div>
+        <div id="cMsg"></div>
+      </section>
+      <section class="card"><h2>Cas publiés sur le site</h2><div id="cList">Chargement…</div></section>
     </div>
 
-    <section class="card">
-      <h2 id="formTitle">Ajouter un cas</h2>
-      <label for="title">Titre *</label>
-      <input id="title" type="text" placeholder="Ex. Blanchiment dentaire">
-      <label for="desc">Description courte</label>
-      <input id="desc" type="text" placeholder="Ex. Éclaircissement du sourire">
-      <details class="opt"><summary>Version arabe (optionnel)</summary>
-        <label for="titleAr">العنوان</label><input id="titleAr" type="text" dir="rtl">
-        <label for="descAr">الوصف</label><input id="descAr" type="text" dir="rtl">
-      </details>
-      <div class="grid2">
-        <div><label for="fBefore">Photo AVANT *</label><input id="fBefore" type="file" accept="image/*"><div class="prev" id="pBefore">Aucune photo</div></div>
-        <div><label for="fAfter">Photo APRÈS *</label><input id="fAfter" type="file" accept="image/*"><div class="prev" id="pAfter">Aucune photo</div></div>
-      </div>
-      <div class="row">
-        <button id="btnSave" class="primary">Publier le cas</button>
-        <button id="btnCancel" class="hidden">Annuler la modification</button>
-      </div>
-      <div id="formMsg"></div>
-    </section>
+    <!-- GALERIE -->
+    <div id="tab-gallery" class="tab hidden">
+      <section class="card">
+        <h2 id="gTitle">Ajouter une photo à la galerie</h2>
+        <label for="gCap">Légende *</label><input id="gCap" type="text" placeholder="Ex. Salle d'attente">
+        <details class="opt"><summary>Options (arabe, texte long)</summary>
+          <label for="gCapAr">Légende en arabe</label><input id="gCapAr" type="text" dir="rtl">
+          <label for="gDetail">Texte affiché quand on agrandit la photo</label><input id="gDetail" type="text">
+        </details>
+        <label for="gFile">Photo *</label><input id="gFile" type="file" accept="image/*"><div class="prev" id="gPrev" style="max-width:360px">Aucune photo</div>
+        <div class="row"><button id="gSave" class="primary">Ajouter</button><button id="gCancel" class="hidden">Annuler la modification</button></div>
+        <div id="gMsg"></div>
+      </section>
+      <section class="card"><h2>Photos de la galerie</h2><div id="gList">Chargement…</div></section>
+    </div>
 
-    <section class="card">
-      <h2>Cas publiés sur le site</h2>
-      <div id="list">Chargement…</div>
-    </section>
-    <section class="card">
-      <h2>Changer mon mot de passe</h2>
-      <p style="color:var(--mist);margin:0 0 6px;font-size:.9rem">Ce compte sert aussi au tableau de bord du bot : le nouveau mot de passe fonctionnera aux deux endroits.</p>
-      <label for="np1">Nouveau mot de passe (10 caractères minimum)</label>
-      <input id="np1" type="password" autocomplete="new-password">
-      <label for="np2">Confirmer</label>
-      <input id="np2" type="password" autocomplete="new-password">
-      <div class="row"><button id="btnPwd">Enregistrer le mot de passe</button></div>
-      <div id="pwdMsg"></div>
-    </section>
+    <!-- TEXTES -->
+    <div id="tab-texts" class="tab hidden">
+      <section class="card">
+        <h2>Textes du site</h2>
+        <p class="hint">Cherchez un texte (ex. « urgence », « horaires », « Dr. ADDA »), cliquez sur Modifier, changez-le en français et en arabe. Vous pouvez toujours revenir à l'original.</p>
+        <input id="tq" type="search" placeholder="Rechercher un texte…">
+        <div id="tList" style="margin-top:10px">Chargement…</div>
+        <div id="tMsg"></div>
+      </section>
+    </div>
+
+    <!-- IMAGES -->
+    <div id="tab-images" class="tab hidden">
+      <section class="card">
+        <h2>Images du site</h2>
+        <p class="hint">Remplacez une photo (portrait, façade, cabinet…) par une nouvelle. L'ancienne reste récupérable avec « Rétablir ». Les photos de la galerie et des cas se gèrent dans leurs onglets.</p>
+        <div id="iList">Chargement…</div><div id="iMsg"></div>
+      </section>
+    </div>
+
+    <!-- ANNONCE -->
+    <div id="tab-announce" class="tab hidden">
+      <section class="card">
+        <h2>Annonce en haut du site</h2>
+        <p class="hint">Un bandeau visible sur toutes les pages (ex. « Cabinet fermé le 1er novembre »). Laissez vide pour ne rien afficher.</p>
+        <label for="aFr">Annonce (français)</label><textarea id="aFr"></textarea>
+        <label for="aAr">الإعلان (بالعربية، optionnel)</label><textarea id="aAr" dir="rtl"></textarea>
+        <div class="row"><button id="aSave" class="primary">Enregistrer</button><button id="aClear" class="danger">Retirer l'annonce</button></div>
+        <div id="aMsg"></div>
+      </section>
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div id="tab-history" class="tab hidden">
+      <section class="card">
+        <h2>Historique des modifications</h2>
+        <p class="hint">Chaque changement est enregistré. « Annuler ce changement » remet le site comme avant ce changement.</p>
+        <div id="hList">Chargement…</div><div id="hMsg"></div>
+      </section>
+    </div>
+
+    <!-- COMPTE -->
+    <div id="tab-account" class="tab hidden">
+      <section class="card">
+        <h2>Changer mon mot de passe</h2>
+        <label for="np1">Nouveau mot de passe (10 caractères minimum)</label><input id="np1" type="password" autocomplete="new-password">
+        <label for="np2">Confirmer</label><input id="np2" type="password" autocomplete="new-password">
+        <div class="row"><button id="btnPwd">Enregistrer le mot de passe</button></div>
+        <div id="pwdMsg"></div>
+      </section>
+    </div>
   </div>
 </div>
 
 <script>
 const SB_URL='https://ewnbfcirwqvefeeuqbyy.supabase.co',SB_KEY='sb_publishable_Wzz2qWbm52se2j9u44-ANw_ZKXelhBw';
-const BUCKET='case-photos',PUB='/storage/v1/object/public/'+BUCKET+'/';
+const BUCKET='case-photos';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cases=[],editing=null;
-
-function msg(el,text,kind){el.innerHTML=text?`<div class="msg ${kind}">${esc(text)}</div>`:''}
+const msg=(el,t,k)=>{el.innerHTML=t?`<div class="msg ${k}">${esc(t)}</div>`:''};
+const fail=(el,e)=>msg(el,'Erreur : '+(e&&e.message||e),'err');
+const val=id=>$(id).value.trim()||null;
 
 /* ---------- Auth ---------- */
 async function boot(){
@@ -117,8 +178,7 @@ async function boot(){
   if(!session){show('login');return}
   const {data:ok,error}=await sb.rpc('is_site_admin');
   if(error||!ok){await sb.auth.signOut();show('login');msg($('loginMsg'),"Ce compte n'a pas accès à l'administration.",'err');return}
-  $('who').textContent=session.user.email;
-  show('app');load();
+  $('who').textContent=session.user.email;show('app');openTab('cases');
 }
 function show(w){$('login').classList.toggle('hidden',w!=='login');$('app').classList.toggle('hidden',w!=='app')}
 $('btnLogin').onclick=async()=>{
@@ -131,41 +191,52 @@ $('btnLogin').onclick=async()=>{
 $('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnLogin').click()});
 $('btnOut').onclick=async()=>{await sb.auth.signOut();show('login')};
 
+/* ---------- Onglets ---------- */
+const TABS=[['cases','Cas cliniques',loadCases],['gallery','Galerie',loadGallery],['texts','Textes',loadTexts],['images','Images',loadImages],['announce','Annonce',loadAnnounce],['history','Historique',loadHistory],['account','Compte',()=>{}]];
+$('tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)openTab(b.dataset.t)});
+function openTab(id){
+  TABS.forEach(t=>{$('tab-'+t[0]).classList.toggle('hidden',t[0]!==id);});
+  [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  TABS.find(t=>t[0]===id)[2]();
+}
+
 /* ---------- Photos ---------- */
 function bindPreview(inp,box){inp.addEventListener('change',()=>{const f=inp.files[0];box.innerHTML=f?`<img alt="" src="${URL.createObjectURL(f)}">`:'Aucune photo'})}
-bindPreview($('fBefore'),$('pBefore'));bindPreview($('fAfter'),$('pAfter'));
-
+bindPreview($('fBefore'),$('pBefore'));bindPreview($('fAfter'),$('pAfter'));bindPreview($('gFile'),$('gPrev'));
 async function toBlob(file,max=1600){
   const bmp=await createImageBitmap(file);
   const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-  const enc=(type,q)=>new Promise(r=>c.toBlob(r,type,q));
+  const enc=(t,q)=>new Promise(r=>c.toBlob(r,t,q));
   let b=await enc('image/webp',.85);
   if(!b||b.type!=='image/webp')b=await enc('image/jpeg',.88);
   if(!b)throw new Error('Image illisible');
   return b;
 }
+/* Les anciennes photos ne sont jamais supprimées du stockage : elles servent à l'historique. */
 async function upload(file,folder,name){
-  const b=await toBlob(file);
-  const ext=b.type==='image/webp'?'webp':'jpg';
+  const b=await toBlob(file),ext=b.type==='image/webp'?'webp':'jpg';
   const path=`${folder}/${name}-${Date.now()}.${ext}`;
   const {error}=await sb.storage.from(BUCKET).upload(path,b,{contentType:b.type,cacheControl:'31536000'});
   if(error)throw error;
   return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
-function pathOf(url){const i=(url||'').indexOf(PUB);return i<0?null:url.slice(i+PUB.length)}
-async function removeFiles(urls){const p=urls.map(pathOf).filter(Boolean);if(p.length)await sb.storage.from(BUCKET).remove(p)}
 
-/* ---------- Liste ---------- */
-async function load(){
-  const {data,error}=await sb.from('site_cases').select('*').order('position',{ascending:true}).order('created_at',{ascending:true});
-  if(error){$('list').textContent='Erreur de chargement.';return}
-  cases=data;render();
+/* ---------- Liste générique (cas + galerie) ---------- */
+async function swap(table,a,b){
+  await sb.from(table).update({position:b.position}).eq('id',a.id);
+  await sb.from(table).update({position:a.position}).eq('id',b.id);
 }
-function render(){
-  if(!cases.length){$('list').textContent="Aucun cas pour l'instant.";return}
-  $('list').innerHTML=cases.map((c,i)=>`<div class="case">
+
+/* ---------- CAS CLINIQUES ---------- */
+let cases=[],cEdit=null;
+async function loadCases(){
+  const {data,error}=await sb.from('site_cases').select('*').order('position').order('created_at');
+  if(error){$('cList').textContent='Erreur de chargement.';return}
+  cases=data;
+  $('cList').innerHTML=cases.length?cases.map((c,i)=>`<div class="item">
     <img src="${esc(c.before_url)}" alt="Avant"><img src="${esc(c.after_url)}" alt="Après">
     <div class="info"><b>${esc(c.title)}${c.published?'':'<span class="tag">masqué</span>'}</b><small>${esc(c.description||'')}</small></div>
     <div class="acts">
@@ -174,79 +245,210 @@ function render(){
       <button class="sm" data-a="edit" data-i="${i}">Modifier</button>
       <button class="sm" data-a="pub" data-i="${i}">${c.published?'Masquer':'Afficher'}</button>
       <button class="sm danger" data-a="del" data-i="${i}">Supprimer</button>
-    </div></div>`).join('');
+    </div></div>`).join(''):"Aucun cas pour l'instant.";
 }
-$('list').addEventListener('click',async e=>{
+$('cList').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const i=+b.dataset.i,c=cases[i],a=b.dataset.a;b.disabled=true;
   try{
-    if(a==='up'||a==='down'){
-      const o=cases[i+(a==='up'?-1:1)];
-      await sb.from('site_cases').update({position:o.position}).eq('id',c.id);
-      await sb.from('site_cases').update({position:c.position}).eq('id',o.id);
-      await load();
-    }else if(a==='pub'){
-      await sb.from('site_cases').update({published:!c.published}).eq('id',c.id);await load();
-    }else if(a==='del'){
-      if(!confirm(`Supprimer définitivement « ${c.title} » ?`)){b.disabled=false;return}
-      const {error}=await sb.from('site_cases').delete().eq('id',c.id);if(error)throw error;
-      await removeFiles([c.before_url,c.after_url]);await load();
-    }else if(a==='edit'){startEdit(c)}
-  }catch(err){alert('Erreur : '+(err.message||err))}
-  b.disabled=false;
+    if(a==='up'||a==='down')await swap('site_cases',c,cases[i+(a==='up'?-1:1)]);
+    else if(a==='pub')await sb.from('site_cases').update({published:!c.published}).eq('id',c.id);
+    else if(a==='del'){if(!confirm(`Supprimer « ${c.title} » ? (récupérable dans Historique)`)){b.disabled=false;return}
+      const {error}=await sb.from('site_cases').delete().eq('id',c.id);if(error)throw error}
+    else if(a==='edit'){cStart(c);b.disabled=false;return}
+    await loadCases();
+  }catch(err){alert('Erreur : '+(err.message||err));b.disabled=false}
 });
-
-/* ---------- Formulaire ---------- */
-function resetForm(){
-  editing=null;['title','desc','titleAr','descAr'].forEach(k=>$(k).value='');
-  ['fBefore','fAfter'].forEach(k=>$(k).value='');
+function cReset(){cEdit=null;['title','desc','titleAr','descAr','fBefore','fAfter'].forEach(k=>$(k).value='');
   $('pBefore').textContent='Aucune photo';$('pAfter').textContent='Aucune photo';
-  $('formTitle').textContent='Ajouter un cas';$('btnSave').textContent='Publier le cas';$('btnCancel').classList.add('hidden');
-}
-function startEdit(c){
-  editing=c;$('title').value=c.title;$('desc').value=c.description||'';$('titleAr').value=c.title_ar||'';$('descAr').value=c.description_ar||'';
+  $('cTitle').textContent='Ajouter un cas';$('cSave').textContent='Publier le cas';$('cCancel').classList.add('hidden')}
+function cStart(c){cEdit=c;$('title').value=c.title;$('desc').value=c.description||'';$('titleAr').value=c.title_ar||'';$('descAr').value=c.description_ar||'';
   $('pBefore').innerHTML=`<img alt="" src="${esc(c.before_url)}">`;$('pAfter').innerHTML=`<img alt="" src="${esc(c.after_url)}">`;
-  $('formTitle').textContent='Modifier le cas (les photos ne changent que si vous en choisissez de nouvelles)';
-  $('btnSave').textContent='Enregistrer';$('btnCancel').classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-$('btnCancel').onclick=()=>{resetForm();msg($('formMsg'),'')};
-$('btnSave').onclick=async()=>{
-  const title=$('title').value.trim(),fb=$('fBefore').files[0],fa=$('fAfter').files[0];
-  msg($('formMsg'),'');
-  if(!title){msg($('formMsg'),'Le titre est obligatoire.','err');return}
-  if(!editing&&(!fb||!fa)){msg($('formMsg'),'Ajoutez la photo avant ET la photo après.','err');return}
-  $('btnSave').disabled=true;$('btnSave').textContent='Envoi en cours…';
+  $('cTitle').textContent='Modifier le cas (photos inchangées si vous n\'en choisissez pas de nouvelles)';
+  $('cSave').textContent='Enregistrer';$('cCancel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+$('cCancel').onclick=()=>{cReset();msg($('cMsg'),'')};
+$('cSave').onclick=async()=>{
+  const title=val('title'),fb=$('fBefore').files[0],fa=$('fAfter').files[0];msg($('cMsg'),'');
+  if(!title)return msg($('cMsg'),'Le titre est obligatoire.','err');
+  if(!cEdit&&(!fb||!fa))return msg($('cMsg'),'Ajoutez la photo avant ET la photo après.','err');
+  $('cSave').disabled=true;const lbl=$('cSave').textContent;$('cSave').textContent='Envoi en cours…';
   try{
-    const row={title,description:$('desc').value.trim()||null,title_ar:$('titleAr').value.trim()||null,description_ar:$('descAr').value.trim()||null};
-    const folder=editing?editing.id:crypto.randomUUID();
-    const old=[];
-    if(fb){row.before_url=await upload(fb,folder,'before');if(editing)old.push(editing.before_url)}
-    if(fa){row.after_url=await upload(fa,folder,'after');if(editing)old.push(editing.after_url)}
-    if(editing){
-      const {error}=await sb.from('site_cases').update(row).eq('id',editing.id);if(error)throw error;
-      await removeFiles(old);
-    }else{
-      row.position=(cases.reduce((m,c)=>Math.max(m,c.position),0))+1;
-      const {error}=await sb.from('site_cases').insert(row);if(error)throw error;
-    }
-    const was=!!editing;resetForm();await load();
-    msg($('formMsg'),was?'Cas modifié ✔':'Cas publié sur le site ✔','ok');
-  }catch(err){
-    msg($('formMsg'),'Erreur : '+(err.message||err),'err');
-    $('btnSave').textContent=editing?'Enregistrer':'Publier le cas';
-  }
-  $('btnSave').disabled=false;
+    const row={title,description:val('desc'),title_ar:val('titleAr'),description_ar:val('descAr')};
+    const folder=cEdit?cEdit.id:crypto.randomUUID();
+    if(fb)row.before_url=await upload(fb,'cases/'+folder,'before');
+    if(fa)row.after_url=await upload(fa,'cases/'+folder,'after');
+    if(cEdit){const {error}=await sb.from('site_cases').update(row).eq('id',cEdit.id);if(error)throw error}
+    else{row.position=cases.reduce((m,c)=>Math.max(m,c.position),0)+1;const {error}=await sb.from('site_cases').insert(row);if(error)throw error}
+    const was=!!cEdit;cReset();await loadCases();msg($('cMsg'),was?'Cas modifié ✔':'Cas publié sur le site ✔','ok');
+  }catch(err){fail($('cMsg'),err);$('cSave').textContent=lbl}
+  $('cSave').disabled=false;
 };
 
+/* ---------- GALERIE ---------- */
+let gal=[],gEdit=null;
+async function loadGallery(){
+  const {data,error}=await sb.from('site_gallery').select('*').order('position').order('created_at');
+  if(error){$('gList').textContent='Erreur de chargement.';return}
+  gal=data;
+  $('gList').innerHTML=gal.length?gal.map((g,i)=>`<div class="item one">
+    <img src="${esc(g.src)}" alt="">
+    <div class="info"><b>${esc(g.caption)}${g.published?'':'<span class="tag">masquée</span>'}</b><small>${esc(g.detail||'')}</small></div>
+    <div class="acts">
+      <button class="sm" data-a="up" data-i="${i}" ${i===0?'disabled':''}>↑ Monter</button>
+      <button class="sm" data-a="down" data-i="${i}" ${i===gal.length-1?'disabled':''}>↓ Descendre</button>
+      <button class="sm" data-a="edit" data-i="${i}">Modifier</button>
+      <button class="sm" data-a="pub" data-i="${i}">${g.published?'Masquer':'Afficher'}</button>
+      <button class="sm danger" data-a="del" data-i="${i}">Supprimer</button>
+    </div></div>`).join(''):'Aucune photo.';
+}
+$('gList').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const i=+b.dataset.i,g=gal[i],a=b.dataset.a;b.disabled=true;
+  try{
+    if(a==='up'||a==='down')await swap('site_gallery',g,gal[i+(a==='up'?-1:1)]);
+    else if(a==='pub')await sb.from('site_gallery').update({published:!g.published}).eq('id',g.id);
+    else if(a==='del'){if(!confirm(`Supprimer « ${g.caption} » ? (récupérable dans Historique)`)){b.disabled=false;return}
+      const {error}=await sb.from('site_gallery').delete().eq('id',g.id);if(error)throw error}
+    else if(a==='edit'){gStart(g);b.disabled=false;return}
+    await loadGallery();
+  }catch(err){alert('Erreur : '+(err.message||err));b.disabled=false}
+});
+function gReset(){gEdit=null;['gCap','gCapAr','gDetail','gFile'].forEach(k=>$(k).value='');$('gPrev').textContent='Aucune photo';
+  $('gTitle').textContent='Ajouter une photo à la galerie';$('gSave').textContent='Ajouter';$('gCancel').classList.add('hidden')}
+function gStart(g){gEdit=g;$('gCap').value=g.caption;$('gCapAr').value=g.caption_ar||'';$('gDetail').value=g.detail||'';
+  $('gPrev').innerHTML=`<img alt="" src="${esc(g.src)}">`;$('gTitle').textContent='Modifier la photo (inchangée si vous n\'en choisissez pas une nouvelle)';
+  $('gSave').textContent='Enregistrer';$('gCancel').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+$('gCancel').onclick=()=>{gReset();msg($('gMsg'),'')};
+$('gSave').onclick=async()=>{
+  const caption=val('gCap'),f=$('gFile').files[0];msg($('gMsg'),'');
+  if(!caption)return msg($('gMsg'),'La légende est obligatoire.','err');
+  if(!gEdit&&!f)return msg($('gMsg'),'Choisissez une photo.','err');
+  $('gSave').disabled=true;const lbl=$('gSave').textContent;$('gSave').textContent='Envoi en cours…';
+  try{
+    const row={caption,caption_ar:val('gCapAr'),detail:val('gDetail')};
+    if(f)row.src=await upload(f,'gallery/'+crypto.randomUUID(),'photo');
+    if(gEdit){const {error}=await sb.from('site_gallery').update(row).eq('id',gEdit.id);if(error)throw error}
+    else{row.position=gal.reduce((m,c)=>Math.max(m,c.position),0)+1;const {error}=await sb.from('site_gallery').insert(row);if(error)throw error}
+    const was=!!gEdit;gReset();await loadGallery();msg($('gMsg'),was?'Photo modifiée ✔':'Photo ajoutée à la galerie ✔','ok');
+  }catch(err){fail($('gMsg'),err);$('gSave').textContent=lbl}
+  $('gSave').disabled=false;
+};
+
+/* ---------- TEXTES ---------- */
+let dict=null,ov={},shown=[],siteHtml=null;
+async function getSiteHtml(){if(!siteHtml)siteHtml=await (await fetch('index.html',{cache:'no-store'})).text();return siteHtml}
+async function loadTexts(){
+  try{
+    if(!dict){const m=(await getSiteHtml()).match(/const AR=(\{[\s\S]*?\});\s*\n/);dict=JSON.parse(m[1])}
+    const {data,error}=await sb.from('site_texts').select('*');if(error)throw error;
+    ov={};data.forEach(r=>ov[r.orig]=r);renderTexts();
+  }catch(err){fail($('tMsg'),err);$('tList').textContent=''}
+}
+function renderTexts(){
+  const q=$('tq').value.trim().toLowerCase();
+  const all=Object.keys(dict).filter(k=>{if(!q)return true;const o=ov[k]||{};return [k,dict[k],o.fr,o.ar].some(x=>(x||'').toLowerCase().includes(q))});
+  shown=all.slice(0,40);
+  $('tList').innerHTML=(shown.map((k,i)=>{const o=ov[k];return `<div class="txt" data-i="${i}">
+    <div class="fr">${esc(o&&o.fr||k)}${o?'<span class="tag">modifié</span>':''}</div>
+    <div class="ar">${esc(o&&o.ar||dict[k])}</div>
+    <div class="row" style="margin-top:8px"><button class="sm" data-a="edit">Modifier</button></div></div>`}).join('')||'Aucun résultat.')+(all.length>40?`<p class="hint">${all.length-40} autres résultats : précisez la recherche.</p>`:'');
+}
+$('tq').addEventListener('input',()=>dict&&renderTexts());
+$('tList').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const box=b.closest('.txt'),k=shown[+box.dataset.i],o=ov[k]||{},a=b.dataset.a;
+  if(a==='edit'){
+    box.querySelector('.row').insertAdjacentHTML('beforebegin',`<div class="ed"><label>Français</label><textarea class="ef">${esc(o.fr||k)}</textarea><label>العربية</label><textarea class="ea" dir="rtl">${esc(o.ar||dict[k])}</textarea></div>`);
+    box.querySelector('.row').innerHTML=`<button class="sm primary" data-a="save">Enregistrer</button><button class="sm" data-a="cancel">Annuler</button>${ov[k]?'<button class="sm danger" data-a="reset">Rétablir l\'original</button>':''}`;
+  }else if(a==='cancel')renderTexts();
+  else{
+    b.disabled=true;
+    try{
+      if(a==='reset'){const {error}=await sb.from('site_texts').delete().eq('orig',k);if(error)throw error}
+      else{
+        const fr=box.querySelector('.ef').value.trim(),ar=box.querySelector('.ea').value.trim();
+        const row={orig:k,fr:fr&&fr!==k?fr:null,ar:ar&&ar!==dict[k]?ar:null};
+        if(!row.fr&&!row.ar){await sb.from('site_texts').delete().eq('orig',k)}
+        else{const {error}=await sb.from('site_texts').upsert(row,{onConflict:'orig'});if(error)throw error}
+      }
+      await loadTexts();msg($('tMsg'),'Texte enregistré ✔ (visible sur le site après rechargement)','ok');
+    }catch(err){fail($('tMsg'),err);b.disabled=false}
+  }
+});
+
+/* ---------- IMAGES ---------- */
+let imgs=[],imOv={};
+async function loadImages(){
+  try{
+    const doc=new DOMParser().parseFromString(await getSiteHtml(),'text/html');
+    const seen=new Map();
+    doc.querySelectorAll('img[src]').forEach(i=>{if(i.closest('#gallery'))return;const s=i.getAttribute('src');if(!seen.has(s))seen.set(s,i.getAttribute('alt')||s)});
+    imgs=[...seen].map(([src,alt])=>({src,alt}));
+    const {data,error}=await sb.from('site_images').select('*');if(error)throw error;
+    imOv={};data.forEach(r=>imOv[r.orig]=r);
+    $('iList').innerHTML=imgs.map((m,i)=>`<div class="item one"><img src="${esc(imOv[m.src]?imOv[m.src].url:m.src)}" alt="">
+      <div class="info"><b>${esc(m.alt)}${imOv[m.src]?'<span class="tag">remplacée</span>':''}</b><small>${esc(m.src)}</small></div>
+      <div class="acts"><input type="file" accept="image/*" data-i="${i}" style="max-width:240px">${imOv[m.src]?`<button class="sm danger" data-a="reset" data-i="${i}">Rétablir l'originale</button>`:''}</div></div>`).join('');
+  }catch(err){fail($('iMsg'),err)}
+}
+$('iList').addEventListener('change',async e=>{
+  const inp=e.target.closest('input[type=file]');if(!inp||!inp.files[0])return;
+  const m=imgs[+inp.dataset.i];inp.disabled=true;msg($('iMsg'),'Envoi en cours…','ok');
+  try{
+    const url=await upload(inp.files[0],'site',m.src.split('/').pop().replace(/\.\w+$/,''));
+    const {error}=await sb.from('site_images').upsert({orig:m.src,url},{onConflict:'orig'});if(error)throw error;
+    await loadImages();msg($('iMsg'),'Image remplacée ✔ (visible sur le site après rechargement)','ok');
+  }catch(err){fail($('iMsg'),err);inp.disabled=false}
+});
+$('iList').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a=reset]');if(!b)return;b.disabled=true;
+  const {error}=await sb.from('site_images').delete().eq('orig',imgs[+b.dataset.i].src);
+  if(error){fail($('iMsg'),error);b.disabled=false;return}
+  await loadImages();msg($('iMsg'),'Image originale rétablie ✔','ok');
+});
+
+/* ---------- ANNONCE ---------- */
+async function loadAnnounce(){
+  const {data}=await sb.from('site_settings').select('key,value').in('key',['announcement','announcement_ar']);
+  const m={};(data||[]).forEach(r=>m[r.key]=r.value||'');$('aFr').value=m.announcement||'';$('aAr').value=m.announcement_ar||'';
+}
+async function saveAnn(fr,ar){
+  const {error}=await sb.from('site_settings').upsert([{key:'announcement',value:fr},{key:'announcement_ar',value:ar}],{onConflict:'key'});
+  if(error)throw error;
+}
+$('aSave').onclick=async()=>{try{await saveAnn($('aFr').value.trim(),$('aAr').value.trim());msg($('aMsg'),'Annonce enregistrée ✔','ok')}catch(e){fail($('aMsg'),e)}};
+$('aClear').onclick=async()=>{try{await saveAnn('','');$('aFr').value=$('aAr').value='';msg($('aMsg'),'Annonce retirée ✔','ok')}catch(e){fail($('aMsg'),e)}};
+
+/* ---------- HISTORIQUE ---------- */
+const LBL={site_cases:'Cas clinique',site_gallery:'Galerie',site_texts:'Texte',site_images:'Image',site_settings:'Annonce'};
+const ACT={INSERT:'Ajout',UPDATE:'Modification',DELETE:'Suppression'};
+let hist=[];
+async function loadHistory(){
+  const {data,error}=await sb.from('site_history').select('*').order('id',{ascending:false}).limit(60);
+  if(error){$('hList').textContent='Erreur de chargement.';return}
+  hist=data;
+  $('hList').innerHTML=hist.length?hist.map((h,i)=>{const o=h.new_row||h.old_row||{};const n=o.title||o.caption||(o.orig||'').slice(0,60)||o.key||'';
+    return `<div class="hist"><div><b>${ACT[h.action]||h.action} · ${LBL[h.table_name]||h.table_name}</b> ${esc(n)}<small>${new Date(h.changed_at).toLocaleString('fr-FR')} · ${esc(h.changed_by||'')}</small></div>
+    <button class="sm" data-i="${i}">Annuler ce changement</button></div>`}).join(''):'Aucune modification pour l\'instant.';
+}
+$('hList').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  if(!confirm('Remettre le site comme avant ce changement ?'))return;
+  b.disabled=true;
+  const {error}=await sb.rpc('restore_site_change',{h:hist[+b.dataset.i].id});
+  if(error){fail($('hMsg'),error);b.disabled=false;return}
+  await loadHistory();msg($('hMsg'),'Changement annulé ✔','ok');
+});
+
+/* ---------- COMPTE ---------- */
 $('btnPwd').onclick=async()=>{
   const a=$('np1').value,b=$('np2').value;msg($('pwdMsg'),'');
-  if(a.length<10){msg($('pwdMsg'),'10 caractères minimum.','err');return}
-  if(a!==b){msg($('pwdMsg'),'Les deux mots de passe sont différents.','err');return}
+  if(a.length<10)return msg($('pwdMsg'),'10 caractères minimum.','err');
+  if(a!==b)return msg($('pwdMsg'),'Les deux mots de passe sont différents.','err');
   $('btnPwd').disabled=true;
   const {error}=await sb.auth.updateUser({password:a});
   $('btnPwd').disabled=false;
-  if(error){msg($('pwdMsg'),'Erreur : '+error.message,'err');return}
+  if(error)return fail($('pwdMsg'),error);
   $('np1').value=$('np2').value='';msg($('pwdMsg'),'Mot de passe changé ✔','ok');
 };
 
