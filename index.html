@@ -6,6 +6,9 @@
 <title>Bahia Smile Dr. ADDA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Bahia Smile — Clinique dentaire du Dr. ADDA, Rond-Point El Bahia, Oran. Urgences dentaires H24, implantologie, orthodontie, esthétique.">
+<link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="media/favicon-192.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@400;500;600;700&display=swap">
@@ -44,7 +47,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(5,13,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-mark{width:34px;height:34px;flex:none}
+.brand-mark{width:34px;height:34px;flex:none;border-radius:30%;object-fit:cover;border:1px solid rgba(173,196,235,.28)}
 .brand-name{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.1}
 .brand-name small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.64rem;letter-spacing:.14em;color:var(--mist);text-transform:uppercase}
 .nav{display:flex;gap:4px;align-items:center}
@@ -422,7 +425,7 @@ html[dir="rtl"] .brand-name,html[dir="rtl"] .brand-name small{direction:ltr;text
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#accueil" aria-label="Bahia Smile — accueil">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d2148" stroke="rgba(173,196,235,.28)"/><path d="M11 17c2.5 6 15.5 6 18 0" fill="none" stroke="#d8b46a" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11.5" r="2.2" fill="#62d6e8"/></svg>
+      <img class="brand-mark" src="media/dr-logo.webp" width="34" height="34" alt="" aria-hidden="true">
       <span class="brand-name">Bahia Smile<small>Dr. ADDA · Oran</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
@@ -778,7 +781,7 @@ html[dir="rtl"] .brand-name,html[dir="rtl"] .brand-name small{direction:ltr;text
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="#accueil" style="margin-bottom:14px"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d2148" stroke="rgba(173,196,235,.28)"/><path d="M11 17c2.5 6 15.5 6 18 0" fill="none" stroke="#d8b46a" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11.5" r="2.2" fill="#62d6e8"/></svg><span class="brand-name" style="color:var(--white)">Bahia Smile<small>Clinique dentaire du Dr. ADDA Nadjet</small></span></a>
+        <a class="brand" href="#accueil" style="margin-bottom:14px"><img class="brand-mark" src="media/dr-logo.webp" width="34" height="34" alt="" aria-hidden="true"><span class="brand-name" style="color:var(--white)">Bahia Smile<small>Clinique dentaire du Dr. ADDA Nadjet</small></span></a>
         <p style="max-width:34ch">Dentiste H24 à Oran. Villa bleue, Porte D, Rond-Point El Bahia.</p>
       </div>
       <div><h4>Pages</h4><a href="#clinique">La Clinique</a><a href="#services">Nos Soins</a><a href="#urgences">Urgences H24</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a></div>
